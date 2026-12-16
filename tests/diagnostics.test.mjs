@@ -223,3 +223,46 @@ test("Free Fire performance, heat, connectivity and crash paths have distinct so
   assert.match(followups["free-fire|The game crashes, freezes or will not launch"].choices[1].result.body, /High FPS: Normal/i);
   assert.match(followups["free-fire|The phone gets hot and performance drops"].choices[2].result.body, /Stop gameplay/i);
 });
+
+
+test("eFootball Mobile categories have official, source-backed coverage", () => {
+  const game = data.games.find((item) => item.id === "efootball");
+  const expected = [
+    ["Only during online matches", "efootball-faq", 3],
+    ["Matches will not start or processing errors occur", "efootball-mobile-match-issues", 3],
+    ["Menus or matches stutter / frame rate drops", "android-thermal", 3],
+    ["The app crashes, freezes or will not launch", "efootball-crash-notice", 3],
+    ["I cannot log in or recover my game data", "efootball-faq", 3]
+  ];
+  for (const [label, sourceId, count] of expected) {
+    const option = game.options.find((item) => item.label === label);
+    assert.ok(option, `Missing eFootball option: ${label}`);
+    assert.ok(option.sources.includes(sourceId));
+    const followup = followups[`efootball|${label}`];
+    assert.ok(followup, `Missing eFootball follow-up: ${label}`);
+    assert.equal(followup.choices.length, count);
+    assert.equal(new Set(followup.choices.map((choice) => choice.result?.title)).size, count);
+    for (const choice of followup.choices) {
+      assert.ok(choice.result?.title);
+      assert.ok(choice.result?.body);
+      assert.ok(choice.result?.evidenceLabel);
+      assert.ok(choice.result.sources.length > 0);
+      for (const id of choice.result.sources) assert.ok(data.sources.some((source) => source.id === id), id);
+    }
+  }
+});
+
+test("eFootball guidance protects account data and distinguishes PvP connectivity", () => {
+  const account = followups["efootball|I cannot log in or recover my game data"];
+  assert.match(account.choices[0].result.body, /KONAMI ID is required when transferring between iOS and Android/i);
+  assert.match(account.choices[1].result.body, /cannot be played simultaneously/i);
+  assert.match(account.choices[2].result.body, /never share passwords or verification codes/i);
+  const match = followups["efootball|Only during online matches"];
+  assert.match(match.choices[2].result.body, /Match History/i);
+  assert.match(match.choices[2].result.body, /Abrupt match termination/i);
+  assert.match(gameText(), /Repeated disconnections may lead to account restrictions/i);
+});
+
+function gameText() {
+  return data.games.find((item) => item.id === "efootball").options.map((item) => item.body).join(" ");
+}
