@@ -193,3 +193,33 @@ test("Roblox no-code loading follow-up has distinct source-backed outcomes", () 
   assert.match(followup.choices[1].result.body, /service status/i);
   assert.match(followup.choices[2].result.body, /app version/i);
 });
+
+
+test("Free Fire performance, heat, connectivity and crash paths have distinct sourced outcomes", () => {
+  const game = data.games.find((item) => item.id === "free-fire");
+  const expected = [
+    ["Stuttering or unstable frame rate", "freefire-game-lag", 3],
+    ["The phone gets hot and performance drops", "android-thermal", 3],
+    ["High ping, lag or disconnections", "freefire-connection", 3],
+    ["The game crashes, freezes or will not launch", "freefire-crashes", 3]
+  ];
+  for (const [label, sourceId, count] of expected) {
+    const option = game.options.find((item) => item.label === label);
+    assert.ok(option, `Missing Free Fire option: ${label}`);
+    assert.ok(option.sources.includes(sourceId));
+    const followup = followups[`free-fire|${label}`];
+    assert.ok(followup);
+    assert.equal(followup.choices.length, count);
+    assert.equal(new Set(followup.choices.map((choice) => choice.result?.title)).size, count);
+    for (const choice of followup.choices) {
+      assert.ok(choice.result?.title);
+      assert.ok(choice.result?.body);
+      assert.ok(choice.result?.evidenceLabel);
+      assert.ok(choice.result.sources.includes(sourceId));
+      for (const id of choice.result.sources) assert.ok(data.sources.some((source) => source.id === id), id);
+    }
+  }
+  assert.match(followups["free-fire|High ping, lag or disconnections"].choices[1].result.body, /low-ping lag/i);
+  assert.match(followups["free-fire|The game crashes, freezes or will not launch"].choices[1].result.body, /High FPS: Normal/i);
+  assert.match(followups["free-fire|The phone gets hot and performance drops"].choices[2].result.body, /Stop gameplay/i);
+});
