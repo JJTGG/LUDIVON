@@ -85,6 +85,30 @@
       "title": "Roblox Error 277: lost connection to the game server",
       "url": "https://en.help.roblox.com/hc/en-us/articles/36795858515860-Error-Code-277-Lost-connection-to-the-game-server-please-reconnect-Please-check-your-internet-connection-and-try-again",
       "type": "official"
+    },
+    {
+      "id": "freefire-game-lag",
+      "title": "Garena Free Fire: Troubleshooting step — Game Lag",
+      "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920970394-Troubleshooting-step-Game-Lag",
+      "type": "official"
+    },
+    {
+      "id": "freefire-connection",
+      "title": "Garena Free Fire: Connection Issues",
+      "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920964762-Connection-Issues",
+      "type": "official"
+    },
+    {
+      "id": "freefire-crashes",
+      "title": "Garena Free Fire: Game Crashes",
+      "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920968986-Game-Crashes",
+      "type": "official"
+    },
+    {
+      "id": "freefire-client-crash",
+      "title": "Garena Free Fire: Game Client Crash Issue",
+      "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920939674-Free-Fire-Game-Client-Crash-Issue",
+      "type": "official"
     }
   ],
   "games": [
@@ -97,10 +121,10 @@
         {
           "label": "Stuttering or unstable frame rate",
           "title": "Investigate performance load",
-          "body": "Lower in-game graphics settings one step at a time, close unnecessary high-load apps, and compare the same training or gameplay scenario. A supported device can still struggle under sustained load. Do not install third-party FPS boosters.",
+          "body": "Compare a repeatable scene, lower one in-game graphics setting at a time, close unnecessary background apps, and check device compatibility against Garena's published requirements. These steps can reduce load but do not guarantee a particular frame rate. Avoid third-party FPS boosters.",
           "sources": [
-            "android-thermal",
-            "freefire-support"
+            "freefire-game-lag",
+            "android-thermal"
           ]
         },
         {
@@ -109,15 +133,24 @@
           "body": "Stop and let the phone cool naturally. Remove charging load where safe, avoid direct sunlight, and compare a shorter session after cooling. Do not use a refrigerator, freezer, or extreme cooling method.",
           "sources": [
             "android-thermal",
-            "freefire-support"
+            "freefire-game-lag"
           ]
         },
         {
           "label": "High ping, lag or disconnections",
           "title": "Separate network instability from rendering lag",
-          "body": "Compare Wi-Fi and mobile data where practical, pause large downloads, and check whether other online services are affected. A speed-test result alone does not prove the route to a game server is stable.",
+          "body": "Check the in-game ping, pause background downloads, and compare Wi-Fi with mobile data where practical. Garena says 150 ms and below is its ideal ping guidance; that is not a guarantee of lag-free play. If ping is low but the game still stutters, investigate rendering/performance separately.",
           "sources": [
-            "freefire-support"
+            "freefire-connection"
+          ]
+        },
+        {
+          "label": "The game crashes, freezes or will not launch",
+          "title": "Separate startup crashes from in-session failures",
+          "body": "Record whether Free Fire fails before the lobby, when a match starts, or during a session. Check official notices and app updates, restart the device, and preserve the exact message. Garena documents a specific post-patch client crash case; its display-setting workaround should only be applied when the symptom matches that case.",
+          "sources": [
+            "freefire-crashes",
+            "freefire-client-crash"
           ]
         }
       ]
