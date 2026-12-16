@@ -94,7 +94,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 <script type="application/json" id="diagnostic-followups" set:html={followupsJson}></script>
 <script>
   type Option = { label: string; title: string; body: string; sources: string[] };
-  type Game = { id: string; name: string; question: string; options: Option[] };
+  type Game = { id: string; name: string; platform?: string; question: string; options: Option[] };
   type Source = { id: string; title: string; url: string };
   type DiagnosticResult = { title: string; body: string; sources: string[]; evidenceLabel: string };
   type FollowupChoice = { label: string; note: string; result?: DiagnosticResult };
