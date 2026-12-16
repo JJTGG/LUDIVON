@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const data = JSON.parse(await readFile(new URL("../src/data/diagnostics.json", import.meta.url), "utf8"));
+const troubleshooter = await readFile(new URL("../src/pages/troubleshooter/index.astro", import.meta.url), "utf8");
 
 test("diagnostic preview remains explicitly draft", () => {
   assert.equal(data.status, "draft");
@@ -50,4 +51,16 @@ test("no option instructs users to install unofficial tools", () => {
       assert.doesNotMatch(option.body, /install (an? )?unofficial/i);
     }
   }
+});
+
+test("troubleshooter collects device, OS, game-version and symptom context", () => {
+  for (const id of ["device-model", "os-version", "game-version", "extra-context"]) {
+    assert.match(troubleshooter, new RegExp(`id="${id}"`));
+  }
+  assert.match(troubleshooter, /Your entries stay in this page and are not submitted to LUDIVON/);
+  assert.match(troubleshooter, /does not claim device- or version-specific compatibility/);
+});
+
+test("troubleshooter does not transmit user-entered context", () => {
+  assert.doesNotMatch(troubleshooter, /<form\\b|fetch\\s*\\(|XMLHttpRequest|sendBeacon/);
 });
