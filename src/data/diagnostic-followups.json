@@ -89,15 +89,45 @@
     "choices": [
       {
         "label": "Only one experience",
-        "note": "Try another experience and record the affected experience and exact error. A single-experience pattern is useful context, but it does not prove the creator or server is responsible."
+        "note": "A single-experience pattern narrows what to check, but does not prove the experience itself is at fault.",
+        "result": {
+          "title": "Compare another experience before changing device settings",
+          "body": "Try joining a second, unrelated experience. If that works, record the affected experience name, exact error and time, then use the experience's available creator/support channel. Roblox's general connection guidance notes that an individual experience can also be faulty. This pattern is a clue, not proof of the cause.",
+          "evidenceLabel": "Official Roblox guidance + pattern-based check",
+          "sources": [
+            "roblox-266",
+            "roblox-279",
+            "roblox-connection"
+          ]
+        }
       },
       {
         "label": "Several different experiences",
-        "note": "Compare Wi-Fi and mobile data, check Roblox service status, and record whether the issue changes across networks."
+        "note": "A repeated failure across experiences makes a broader connection or service check more useful, but does not identify which component is responsible.",
+        "result": {
+          "title": "Compare networks and check Roblox service status",
+          "body": "If practical, retry using a different connection, such as Wi-Fi instead of mobile data. Check Roblox's service-status page and note whether the same experiences fail on both networks. A change between networks is evidence that the connection path may matter; it does not by itself identify an ISP, router or server fault.",
+          "evidenceLabel": "Official Roblox troubleshooting guidance",
+          "sources": [
+            "roblox-266",
+            "roblox-279",
+            "roblox-status"
+          ]
+        }
       },
       {
         "label": "Almost every experience",
-        "note": "Check Roblox service status and compare another network where practical. Keep the exact error code; do not treat a connection error as evidence of an account ban."
+        "note": "A broad failure pattern makes a device-wide connection check reasonable; it is not evidence of an account ban.",
+        "result": {
+          "title": "Check the connection, service status and device basics",
+          "body": "Check Roblox service status, then compare Wi-Fi and mobile data where practical. On Android, Roblox's Error 266 guidance also recommends restarting the device, force-closing the app and checking that date and time are correct. Try one check at a time and keep the exact error code. Do not clear app data or reinstall as an initial step.",
+          "evidenceLabel": "Official Roblox troubleshooting guidance",
+          "sources": [
+            "roblox-266",
+            "roblox-279",
+            "roblox-status"
+          ]
+        }
       }
     ]
   },
