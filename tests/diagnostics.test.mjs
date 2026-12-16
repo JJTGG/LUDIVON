@@ -257,6 +257,7 @@ test("eFootball guidance protects account data and distinguishes PvP connectivit
   assert.match(account.choices[0].result.body, /KONAMI ID is required when transferring between iOS and Android/i);
   assert.match(account.choices[1].result.body, /cannot be played simultaneously/i);
   assert.match(account.choices[2].result.body, /never share passwords or verification codes/i);
+  assert.ok(account.choices[2].result.sources.includes("efootball-account-inquiry"));
   const match = followups["efootball|Only during online matches"];
   assert.match(match.choices[2].result.body, /Match History/i);
   assert.match(match.choices[2].result.body, /Abrupt match termination/i);
