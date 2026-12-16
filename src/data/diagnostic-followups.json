@@ -124,19 +124,45 @@
     ]
   },
   "efootball|Only during online matches": {
-    "question": "What happens when you change network?",
+    "question": "What happens when you compare the connection or review the match history?",
     "choices": [
       {
-        "label": "It improves on a different network",
-        "note": "Compare the original and alternate networks again under similar conditions. Focus on local network quality and stability before changing graphics settings."
+        "label": "It improves on another network",
+        "note": "A repeatable improvement on a different network makes the original connection path worth investigating, but does not identify a specific router or provider fault.",
+        "result": {
+          "title": "Reduce load on the original network",
+          "body": "Restart the modem or device, stay close to the Wi-Fi router, avoid playing while in transit, reduce tethered connections, and pause apps that use the network or update automatically. Repeat under similar conditions. Konami lists these as connection-improvement steps; the comparison does not identify the exact fault.",
+          "evidenceLabel": "Official Konami eFootball FAQ + controlled network comparison",
+          "sources": [
+            "efootball-faq"
+          ]
+        }
       },
       {
-        "label": "It happens on more than one network",
-        "note": "Record match times and exact symptoms, then check Konami's official support notices. Multiple affected networks do not by themselves identify the cause."
+        "label": "It happens on Wi-Fi and mobile data",
+        "note": "Multiple affected networks make it important to check current Konami notices and preserve the match details rather than changing unrelated graphics settings.",
+        "result": {
+          "title": "Check official notices and document the affected matches",
+          "body": "Check Konami's official news for maintenance or known issues. Record the date, time, event or mode, exact message, and whether the match ended as a disconnection loss or void. If the problem persists, contact Konami through the in-game General Contact route. A multi-network pattern does not prove a server-side cause.",
+          "evidenceLabel": "Official Konami news and mobile support guidance",
+          "sources": [
+            "efootball-official-news",
+            "efootball-support",
+            "efootball-faq"
+          ]
+        }
       },
       {
-        "label": "I have not tested another network",
-        "note": "If practical, compare Wi-Fi with mobile data in a similar match scenario. Avoid large background downloads during the comparison."
+        "label": "The match ends abruptly or gameplay is repeatedly delayed",
+        "note": "Konami provides a specific Match History reporting route for abrupt terminations and unusual repeated delays.",
+        "result": {
+          "title": "Preserve the match record and use the correct report category",
+          "body": "Open Extras > User Information > Match History, select the relevant opponent's User Details, and use the report category that matches the event. Konami's FAQ identifies Abrupt match termination for a match that ends after connection quality suddenly worsens, and Other for unusual repeated delays. Do not accuse another player without evidence.",
+          "evidenceLabel": "Official Konami eFootball FAQ",
+          "sources": [
+            "efootball-faq"
+          ]
+        }
       }
     ]
   },
@@ -145,15 +171,42 @@
     "choices": [
       {
         "label": "Before reaching the main menu",
-        "note": "Check official service notices and confirm the app is current in its official store. Record any error shown before attempting data-clearing or reinstall steps."
+        "note": "Preserve the exact error and check current official notices before disruptive app changes.",
+        "result": {
+          "title": "Check the startup failure and current notices",
+          "body": "Record the exact message, device OS and game version. Check Konami's official notices and confirm the app is current in its official store, then restart the device. Konami has previously acknowledged an app-crash issue affecting some iOS and Android users; that historical notice does not prove the same issue is active now.",
+          "evidenceLabel": "Official Konami crash notice + current-news check",
+          "sources": [
+            "efootball-crash-notice",
+            "efootball-official-news"
+          ]
+        }
       },
       {
-        "label": "After a recent game update",
-        "note": "Record the installed game version and exact failure message, then check Konami's current notices. Avoid assuming the update is the cause without comparing the timing and available notices."
+        "label": "It started after a recent game update",
+        "note": "An update-related pattern is worth documenting, but timing alone does not establish that the update caused the crash.",
+        "result": {
+          "title": "Compare the installed version with Konami's notices",
+          "body": "Check the current version in the official app store and review Konami's latest notices for known issues or patches. Record when the problem began and whether it occurs on every launch. Avoid unofficial APKs and do not clear app data before confirming your recovery method.",
+          "evidenceLabel": "Official Konami news + account-preservation guidance",
+          "sources": [
+            "efootball-official-news",
+            "efootball-link-data"
+          ]
+        }
       },
       {
         "label": "During menus or matches",
-        "note": "Note whether the failure is repeatable in one area or across the app. Check available storage and device temperature, and preserve account-recovery details before considering destructive app actions."
+        "note": "Distinguish a full app closure from a freeze, processing error or network disconnection.",
+        "result": {
+          "title": "Classify the failure and protect game data",
+          "body": "Note whether the app closes, becomes unresponsive, displays a processing error or returns to the title screen. Check device temperature and available storage, then restart and compare again. Before clearing data or reinstalling, confirm Link Data is enabled so the game data can be transferred if the app is deleted.",
+          "evidenceLabel": "Official Konami Link Data guidance + cautious crash triage",
+          "sources": [
+            "efootball-link-data",
+            "efootball-support"
+          ]
+        }
       }
     ]
   },
@@ -482,6 +535,135 @@
           "sources": [
             "freefire-crashes",
             "freefire-client-crash"
+          ]
+        }
+      }
+    ]
+  },
+  "efootball|Matches will not start or processing errors occur": {
+    "question": "When does the match failure occur?",
+    "choices": [
+      {
+        "label": "The match will not start",
+        "note": "Konami has published mobile guidance specifically for match-start failures.",
+        "result": {
+          "title": "Review the three documented graphics settings",
+          "body": "Open Extras > Game Settings > Graphics and review Player Graphics, Stadium Graphics and Frame Rate. Change one setting at a time and retry. If you choose Lowest (Prioritize Playability), commentary and spectators will not appear during matches. Record the original settings so you can restore them.",
+          "evidenceLabel": "Official Konami mobile Match Related Issues notice",
+          "sources": [
+            "efootball-mobile-match-issues"
+          ]
+        }
+      },
+      {
+        "label": "Processing errors occur after the match begins",
+        "note": "The same Konami notice covers processing errors during matches; the recommended settings are a troubleshooting comparison, not a guaranteed resolution.",
+        "result": {
+          "title": "Compare graphics load without changing unrelated network settings",
+          "body": "Review Player Graphics, Stadium Graphics and Frame Rate under Extras > Game Settings > Graphics. Lower one option at a time and compare the same type of match. Note the exact processing message and whether it repeats. If it persists, check current official notices and contact Konami through in-game General Contact.",
+          "evidenceLabel": "Official Konami mobile Match Related Issues notice",
+          "sources": [
+            "efootball-mobile-match-issues",
+            "efootball-official-news",
+            "efootball-support"
+          ]
+        }
+      },
+      {
+        "label": "It began after an update or only affects one mode",
+        "note": "Timing and mode specificity are useful context, but do not prove that the update or mode is the cause.",
+        "result": {
+          "title": "Check the current version and report a reproducible pattern",
+          "body": "Confirm the installed version in the official app store, check Konami's current notices, and compare another available match mode if practical. Keep the exact error, mode, device model and time. Avoid unofficial builds or destructive app resets while the issue is being investigated.",
+          "evidenceLabel": "Official Konami news + cautious symptom triage",
+          "sources": [
+            "efootball-official-news",
+            "efootball-mobile-match-issues",
+            "efootball-support"
+          ]
+        }
+      }
+    ]
+  },
+  "efootball|Menus or matches stutter / frame rate drops": {
+    "question": "Where is the slowdown most noticeable?",
+    "choices": [
+      {
+        "label": "Menus and offline matches also stutter",
+        "note": "A problem outside online PvP makes a local app or device-performance comparison useful, but does not establish the cause.",
+        "result": {
+          "title": "Compare performance under a lighter device load",
+          "body": "Close unnecessary background apps, stop charging during a test if practical, and let the device cool naturally if it is warm. Repeat the same menu or offline-match scenario. Android's thermal guidance explains how thermal state can affect sustained performance; it does not diagnose this device.",
+          "evidenceLabel": "Android game-performance guidance + controlled comparison",
+          "sources": [
+            "android-thermal"
+          ]
+        }
+      },
+      {
+        "label": "Only online matches feel delayed",
+        "note": "Delayed response in online PvP should be separated from visible frame-rate stutter.",
+        "result": {
+          "title": "Check connection quality before changing graphics",
+          "body": "Compare Wi-Fi and mobile data where practical, stay near the router, avoid playing while moving, and pause background network activity. Record whether the issue is delayed controls, a sudden connection-quality drop, or a visible frame-rate drop. Konami's FAQ lists network steps for PvP disconnections and repeated delays.",
+          "evidenceLabel": "Official Konami eFootball FAQ",
+          "sources": [
+            "efootball-faq"
+          ]
+        }
+      },
+      {
+        "label": "It happens mainly during matches or busy scenes",
+        "note": "Konami's mobile match notice recommends reviewing graphics settings for match-start and processing errors; it does not promise a specific frame rate.",
+        "result": {
+          "title": "Run a controlled graphics-setting comparison",
+          "body": "Review Player Graphics, Stadium Graphics and Frame Rate under Extras > Game Settings > Graphics. Change one setting at a time and compare a similar match. The Lowest (Prioritize Playability) setting removes commentary and spectators. Do not treat a single comparison as proof of device compatibility or a guaranteed FPS improvement.",
+          "evidenceLabel": "Official Konami mobile Match Related Issues notice",
+          "sources": [
+            "efootball-mobile-match-issues"
+          ]
+        }
+      }
+    ]
+  },
+  "efootball|I cannot log in or recover my game data": {
+    "question": "Which account or transfer situation best matches the problem?",
+    "choices": [
+      {
+        "label": "I changed phones but still have access to the old device",
+        "note": "Link the game data from the old device before relying on the new device's recovery flow.",
+        "result": {
+          "title": "Link the existing game data, then transfer it",
+          "body": "On the old device, open Extras > Support > Link Data and link through KONAMI ID or the supported platform account. On the new device, use Data Transfer from the title screen and select the matching linked account. KONAMI ID is required when transferring between iOS and Android. Confirm the transfer route before deleting the old app.",
+          "evidenceLabel": "Official Konami eFootball FAQ and Link Data notice",
+          "sources": [
+            "efootball-faq",
+            "efootball-link-data"
+          ]
+        }
+      },
+      {
+        "label": "The game says the same User ID is being used elsewhere",
+        "note": "Konami states that the same User ID cannot be played simultaneously on another device.",
+        "result": {
+          "title": "Transfer the account back to the device you intend to use",
+          "body": "Close the game on other devices you control, then use Data Transfer on the intended device with the linked KONAMI ID or platform account. If the KONAMI ID password is the issue, use the official My KONAMI password-reset process. Do not share credentials or repeatedly attempt transfers; Konami notes that monthly transfer limits may apply.",
+          "evidenceLabel": "Official Konami eFootball FAQ",
+          "sources": [
+            "efootball-faq"
+          ]
+        }
+      },
+      {
+        "label": "I no longer have access to the linked account or transfer fails",
+        "note": "Do not delete remaining app data or send account credentials to third parties.",
+        "result": {
+          "title": "Use Konami's mobile account-recovery support route",
+          "body": "Keep the app installed on any device that still has access to the game data. From the mobile app's title screen, open the menu and select General Contact, then use the account/data-transfer inquiry route. Prepare the User ID and relevant proof requested by Konami, but never share passwords or verification codes with anyone.",
+          "evidenceLabel": "Official Konami mobile support and account inquiry guidance",
+          "sources": [
+            "efootball-support",
+            "efootball-faq"
           ]
         }
       }
