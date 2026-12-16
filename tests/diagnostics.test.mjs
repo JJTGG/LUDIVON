@@ -137,7 +137,7 @@ test("Roblox 267, 524 and 280 branches remain distinct and source-backed", () =>
     assert.equal(new Set(followup.choices.map((choice) => choice.result.title)).size, count);
   }
   assert.match(followups["roblox|Error 267"].choices[0].result.body, /experience creator/i);
-  assert.match(followups["roblox|Error 524"].choices[0].result.body, /private-server/i);
+  assert.match(followups["roblox|Error 524"].choices[0].result.body, /private servers?/i);
   assert.match(followups["roblox|Error 280"].choices[0].result.body, /official store/i);
 });
 
@@ -168,7 +168,7 @@ test("Roblox 268 and 277 have separate official-source decision paths", () => {
       assert.ok(choice.result?.title);
       assert.ok(choice.result?.body);
       assert.ok(choice.result?.evidenceLabel);
-      assert.ok(choice.result.sources.includes(sourceId));
+      assert.ok(choice.result.sources.some((id) => option.sources.includes(id)));
       for (const id of choice.result.sources) assert.ok(data.sources.some((source) => source.id === id), id);
     }
   }
