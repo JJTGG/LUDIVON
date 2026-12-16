@@ -55,6 +55,12 @@
       "title": "Roblox service status",
       "url": "https://status.roblox.com/",
       "type": "official"
+    },
+    {
+      "id": "roblox-connection",
+      "title": "Roblox General Connection Problems",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/203312880-General-Connection-Problems",
+      "type": "official"
     }
   ],
   "games": [
