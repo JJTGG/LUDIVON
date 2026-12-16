@@ -215,8 +215,11 @@ test("Free Fire performance, heat, connectivity and crash paths have distinct so
       assert.ok(choice.result?.title);
       assert.ok(choice.result?.body);
       assert.ok(choice.result?.evidenceLabel);
-      assert.ok(choice.result.sources.includes(sourceId));
-      for (const id of choice.result.sources) assert.ok(data.sources.some((source) => source.id === id), id);
+      assert.ok(choice.result.sources.length > 0);
+      for (const id of choice.result.sources) {
+        assert.ok(option.sources.includes(id), `${label} does not declare ${id}`);
+        assert.ok(data.sources.some((source) => source.id === id), id);
+      }
     }
   }
   assert.match(followups["free-fire|High ping, lag or disconnections"].choices[1].result.body, /low-ping lag/i);
