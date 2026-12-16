@@ -263,5 +263,87 @@
         }
       }
     ]
+  },
+  "roblox|Error 268": {
+    "question": "Which pattern best describes when Error 268 appears?",
+    "choices": [
+      {
+        "label": "It started after I changed or installed another app",
+        "note": "Roblox says other applications can conflict with its permissions. Do not disable security protections broadly.",
+        "result": {
+          "title": "Review recent app or permission changes cautiously",
+          "body": "Think back to recently installed or updated apps that manage network access or device permissions. Review their own settings and support guidance; do not disable antivirus, firewall or other security protections as a blanket test. If the issue persists, record the app and Roblox versions and contact Roblox Support.",
+          "evidenceLabel": "Official Roblox Error 268 guidance + cautious app-conflict triage",
+          "sources": [
+            "roblox-268"
+          ]
+        }
+      },
+      {
+        "label": "It happens across experiences and after restarting Roblox",
+        "note": "Check the device and connection steps Roblox lists for Android before making disruptive changes.",
+        "result": {
+          "title": "Refresh the Android client and compare the connection",
+          "body": "Restart the device, force-close Roblox, and verify that date and time are correct. Then compare Wi-Fi with mobile data where practical. Change one condition at a time and note whether the error returns. Roblox identifies connection issues as one possible cause; this comparison does not prove which network component is responsible.",
+          "evidenceLabel": "Official Roblox Android troubleshooting guidance",
+          "sources": [
+            "roblox-268"
+          ]
+        }
+      },
+      {
+        "label": "It happens only in one experience",
+        "note": "A single-experience pattern is useful evidence, but it does not establish that the creator or experience caused Error 268.",
+        "result": {
+          "title": "Compare another experience before changing device settings",
+          "body": "Try a second, unrelated experience and record whether Error 268 appears there too. If the other experience works, preserve the affected experience name, time and exact message and contact its creator through available channels. If multiple experiences fail, continue with the Android and network checks in Roblox's Error 268 guidance.",
+          "evidenceLabel": "Official Error 268 guidance + pattern-based triage",
+          "sources": [
+            "roblox-268"
+          ]
+        }
+      }
+    ]
+  },
+  "roblox|Error 277": {
+    "question": "Where does the Error 277 disconnect pattern occur?",
+    "choices": [
+      {
+        "label": "Only one experience disconnects",
+        "note": "Compare another unrelated experience; a single-experience pattern is a clue, not proof of a server fault.",
+        "result": {
+          "title": "Compare another experience and preserve the details",
+          "body": "Join a second, unrelated experience and note whether it also disconnects. If only one experience is affected, record its name, the time of disconnection and whether it happens repeatedly, then contact its creator if appropriate. Error 277 identifies a lost connection, not the exact component that failed.",
+          "evidenceLabel": "Official Roblox Error 277 guidance + pattern-based triage",
+          "sources": [
+            "roblox-277"
+          ]
+        }
+      },
+      {
+        "label": "Several experiences disconnect",
+        "note": "A broader pattern makes a connection comparison useful, but does not identify an ISP, router or Roblox-side fault.",
+        "result": {
+          "title": "Refresh the device and compare networks",
+          "body": "Restart the Android device, force-close Roblox and verify date and time. If practical, compare Wi-Fi with mobile data under similar conditions. Record whether other online apps are also affected. If the issue persists across networks, keep the exact error and contact Roblox Support or your network provider as appropriate; the code alone does not establish the cause.",
+          "evidenceLabel": "Official Roblox Error 277 troubleshooting guidance",
+          "sources": [
+            "roblox-277"
+          ]
+        }
+      },
+      {
+        "label": "It disconnects after playing for a while",
+        "note": "Timing alone does not prove overheating or a device performance problem.",
+        "result": {
+          "title": "Record the disconnect timing and test one condition at a time",
+          "body": "Note how long the session runs before Error 277 appears and whether the same pattern repeats in another experience. Restart and force-close Roblox, then compare another network where practical. Do not infer thermal throttling or replace device settings based on timing alone; Roblox identifies Error 277 as a lost client-to-server connection.",
+          "evidenceLabel": "Official Roblox Error 277 guidance + cautious symptom triage",
+          "sources": [
+            "roblox-277"
+          ]
+        }
+      }
+    ]
   }
 }
