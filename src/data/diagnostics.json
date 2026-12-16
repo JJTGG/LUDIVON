@@ -177,7 +177,8 @@
           "title": "Separate network instability from rendering lag",
           "body": "Check the in-game ping, pause background downloads, and compare Wi-Fi with mobile data where practical. Garena says 150 ms and below is its ideal ping guidance; that is not a guarantee of lag-free play. If ping is low but the game still stutters, investigate rendering/performance separately.",
           "sources": [
-            "freefire-connection"
+            "freefire-connection",
+            "freefire-game-lag"
           ]
         },
         {
