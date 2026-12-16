@@ -16,8 +16,8 @@
     },
     {
       "id": "efootball-support",
-      "title": "Konami eFootball support",
-      "url": "https://www.konami.com/efootball/support/cs/en/",
+      "title": "Konami eFootball Mobile Support",
+      "url": "https://www.konami.com/efootball/mobile_support/en/",
       "type": "official"
     },
     {
@@ -138,6 +138,12 @@
       "id": "efootball-official-news",
       "title": "Konami eFootball Official News and Notices",
       "url": "https://www.konami.com/efootball/en/",
+      "type": "official"
+    },
+    {
+      "id": "efootball-account-inquiry",
+      "title": "Konami eFootball Mobile Account Inquiries",
+      "url": "https://www.konami.com/efootball/mobile_support/en/transfer/input",
       "type": "official"
     }
   ],
