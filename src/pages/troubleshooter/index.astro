@@ -63,6 +63,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
         <p class="eyebrow">SUGGESTED NEXT CHECK</p>
         <h3 id="result-title"></h3>
         <p id="result-body"></p>
+        <p id="result-evidence" class="context-note"></p>
         <p id="followup-result" class="followup-result" hidden></p>
         <h4>Evidence and official guidance</h4>
         <ul id="result-sources"></ul>
@@ -82,7 +83,8 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   type Option = { label: string; title: string; body: string; sources: string[] };
   type Game = { id: string; name: string; question: string; options: Option[] };
   type Source = { id: string; title: string; url: string };
-  type FollowupChoice = { label: string; note: string };
+  type DiagnosticResult = { title: string; body: string; sources: string[]; evidenceLabel: string };
+  type FollowupChoice = { label: string; note: string; result?: DiagnosticResult };
   type Followup = { question: string; choices: FollowupChoice[] };
   type DiagnosticData = { games: Game[]; sources: Source[] };
   type FollowupData = Record<string, Followup>;
@@ -110,6 +112,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   const result = document.querySelector<HTMLElement>("#result")!;
   const resultTitle = document.querySelector<HTMLHeadingElement>("#result-title")!;
   const resultBody = document.querySelector<HTMLParagraphElement>("#result-body")!;
+  const resultEvidence = document.querySelector<HTMLParagraphElement>("#result-evidence")!;
   const followupResult = document.querySelector<HTMLParagraphElement>("#followup-result")!;
   const resultSources = document.querySelector<HTMLUListElement>("#result-sources")!;
   const resultContext = document.querySelector<HTMLUListElement>("#result-context")!;
@@ -118,6 +121,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   let selectedOption: Option | undefined;
   let activeFollowup: Followup | undefined;
   let selectedFollowupNote = "";
+  let selectedFollowupResult: DiagnosticResult | undefined;
 
   function showContext() {
     followupPanel.hidden = true;
@@ -130,6 +134,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   function beginFollowup(game: Game, option: Option) {
     selectedOption = option;
     selectedFollowupNote = "";
+    selectedFollowupResult = undefined;
     result.hidden = true;
     activeFollowup = followups[game.id + "|" + option.label];
 
@@ -150,6 +155,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       button.textContent = choice.label;
       button.addEventListener("click", () => {
         selectedFollowupNote = choice.note;
+        selectedFollowupResult = choice.result;
         showContext();
       });
       followupChoices.append(button);
@@ -164,6 +170,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     selectedOption = undefined;
     activeFollowup = undefined;
     selectedFollowupNote = "";
+    selectedFollowupResult = undefined;
     followupPanel.hidden = true;
     contextPanel.hidden = true;
     result.hidden = true;
@@ -194,14 +201,16 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 
   function showResult() {
     if (!selectedOption) return;
-    resultTitle.textContent = selectedOption.title;
-    resultBody.textContent = selectedOption.body;
+    const guidance = selectedFollowupResult;
+    resultTitle.textContent = guidance?.title ?? selectedOption.title;
+    resultBody.textContent = guidance?.body ?? selectedOption.body;
+    resultEvidence.textContent = guidance?.evidenceLabel ?? "General guidance — not a confirmed diagnosis.";
     followupResult.textContent = selectedFollowupNote;
     followupResult.hidden = !selectedFollowupNote;
     resultSources.replaceChildren();
     resultContext.replaceChildren();
 
-    selectedOption.sources.forEach((id) => {
+    (guidance?.sources ?? selectedOption.sources).forEach((id) => {
       const source = data.sources.find((item) => item.id === id);
       if (!source) return;
       const li = document.createElement("li");
@@ -237,6 +246,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   select.addEventListener("change", render);
   skipFollowup.addEventListener("click", () => {
     selectedFollowupNote = "";
+    selectedFollowupResult = undefined;
     showContext();
   });
   backToFollowup.addEventListener("click", () => {
