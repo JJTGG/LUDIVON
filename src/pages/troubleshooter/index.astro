@@ -14,7 +14,7 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   <section class="tool-shell">
     <p class="eyebrow">LUDIVON / INTERACTIVE SUPPORT</p>
     <h1>Game troubleshooter</h1>
-    <p class="intro">Choose a game and the symptom closest to what you are experiencing. The result narrows down sensible next checks; it does not claim to identify a guaranteed cause.</p>
+    <p class="intro">Choose a game and the symptom closest to what you are experiencing. Add device and version details to make the context clearer. The result narrows down sensible next checks; it does not claim to identify a guaranteed cause.</p>
     <div class="preview-notice" role="note">
       <strong>Research preview — draft guidance</strong>
       <p>{diagnosticData.notice}</p>
@@ -26,16 +26,40 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
       </select>
       <h2 id="question">What best describes the problem?</h2>
       <div id="choices" class="choices"></div>
+
+      <section id="context-panel" class="context-panel" hidden aria-labelledby="context-heading">
+        <h3 id="context-heading">Add device and version context</h3>
+        <p class="context-intro">These details are optional. Enter what you know; do not guess at a version number.</p>
+        <div class="context-grid">
+          <label for="device-model">Device model <span>(optional)</span>
+            <input id="device-model" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Samsung Galaxy A15" />
+          </label>
+          <label for="os-version">Operating system and version <span>(optional)</span>
+            <input id="os-version" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Android 14" />
+          </label>
+          <label for="game-version">Game version <span>(optional)</span>
+            <input id="game-version" type="text" maxlength="60" autocomplete="off" placeholder="Version shown in the app" />
+          </label>
+          <label for="extra-context" class="full-field">What else have you noticed? <span>(optional)</span>
+            <textarea id="extra-context" maxlength="500" rows="3" placeholder="For example: the exact error, when the issue started, or whether it affects every match."></textarea>
+          </label>
+        </div>
+        <button id="show-result" type="button" class="primary">View suggested checks</button>
+      </section>
+
       <section id="result" class="result" hidden aria-live="polite">
         <p class="eyebrow">SUGGESTED NEXT CHECK</p>
         <h3 id="result-title"></h3>
         <p id="result-body"></p>
         <h4>Evidence and official guidance</h4>
         <ul id="result-sources"></ul>
+        <h4>Context you provided</h4>
+        <ul id="result-context"></ul>
+        <p class="context-note">Your entries stay in this page and are not submitted to LUDIVON. This draft does not claim device- or version-specific compatibility unless supporting evidence is available.</p>
         <button id="reset" type="button" class="secondary">Choose another symptom</button>
       </section>
     </div>
-    <p class="disclaimer">No account is required. Your selections stay in this page and are not submitted to LUDIVON.</p>
+    <p class="disclaimer">No account is required. Your selections and context stay in this page and are not submitted to LUDIVON.</p>
   </section>
 </SiteLayout>
 
@@ -53,33 +77,69 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   const select = document.querySelector<HTMLSelectElement>("#game-select")!;
   const question = document.querySelector<HTMLHeadingElement>("#question")!;
   const choices = document.querySelector<HTMLDivElement>("#choices")!;
+  const contextPanel = document.querySelector<HTMLElement>("#context-panel")!;
+  const deviceModel = document.querySelector<HTMLInputElement>("#device-model")!;
+  const osVersion = document.querySelector<HTMLInputElement>("#os-version")!;
+  const gameVersion = document.querySelector<HTMLInputElement>("#game-version")!;
+  const extraContext = document.querySelector<HTMLTextAreaElement>("#extra-context")!;
+  const showResultButton = document.querySelector<HTMLButtonElement>("#show-result")!;
   const result = document.querySelector<HTMLElement>("#result")!;
   const resultTitle = document.querySelector<HTMLHeadingElement>("#result-title")!;
   const resultBody = document.querySelector<HTMLParagraphElement>("#result-body")!;
   const resultSources = document.querySelector<HTMLUListElement>("#result-sources")!;
+  const resultContext = document.querySelector<HTMLUListElement>("#result-context")!;
   const reset = document.querySelector<HTMLButtonElement>("#reset")!;
+
+  let selectedOption: Option | undefined;
+
+  function hideFollowUp() {
+    selectedOption = undefined;
+    contextPanel.hidden = true;
+    result.hidden = true;
+  }
 
   function render() {
     const game = data.games.find((item) => item.id === select.value);
     if (!game) return;
+    hideFollowUp();
+    deviceModel.value = "";
+    osVersion.value = "";
+    gameVersion.value = "";
+    extraContext.value = "";
     question.textContent = game.question;
     choices.replaceChildren();
-    result.hidden = true;
     game.options.forEach((option) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "choice";
       button.textContent = option.label;
-      button.addEventListener("click", () => showResult(option));
+      button.addEventListener("click", () => {
+        selectedOption = option;
+        result.hidden = true;
+        contextPanel.hidden = false;
+        contextPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        deviceModel.focus({ preventScroll: true });
+      });
       choices.append(button);
     });
   }
 
-  function showResult(option: Option) {
-    resultTitle.textContent = option.title;
-    resultBody.textContent = option.body;
+  function appendContext(label: string, value: string) {
+    const item = document.createElement("li");
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    item.append(strong, document.createTextNode(value));
+    resultContext.append(item);
+  }
+
+  function showResult() {
+    if (!selectedOption) return;
+    resultTitle.textContent = selectedOption.title;
+    resultBody.textContent = selectedOption.body;
     resultSources.replaceChildren();
-    option.sources.forEach((id) => {
+    resultContext.replaceChildren();
+
+    selectedOption.sources.forEach((id) => {
       const source = data.sources.find((item) => item.id === id);
       if (!source) return;
       const li = document.createElement("li");
@@ -91,13 +151,32 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
       li.append(link);
       resultSources.append(li);
     });
+
+    const contextEntries = [
+      ["Device model", deviceModel.value.trim()],
+      ["Operating system", osVersion.value.trim()],
+      ["Game version", gameVersion.value.trim()],
+      ["Additional details", extraContext.value.trim()]
+    ] as const;
+    contextEntries.forEach(([label, value]) => {
+      if (value) appendContext(label, value);
+    });
+    if (!resultContext.childElementCount) {
+      const empty = document.createElement("li");
+      empty.textContent = "No additional device or version details supplied.";
+      resultContext.append(empty);
+    }
+
+    contextPanel.hidden = true;
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   select.addEventListener("change", render);
+  showResultButton.addEventListener("click", showResult);
   reset.addEventListener("click", () => {
     result.hidden = true;
+    contextPanel.hidden = true;
     choices.querySelector<HTMLButtonElement>("button")?.focus();
   });
   render();
@@ -111,17 +190,33 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   .preview-notice p { margin: 7px 0 0; color: var(--color-muted); line-height: 1.65; }
   .tool-panel { padding: clamp(20px, 4vw, 34px); border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface); }
   label { display: block; margin-bottom: 9px; font-weight: 750; }
-  select { width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-ink); font: inherit; }
+  label span { color: var(--color-muted); font-weight: 400; }
+  select, input, textarea { width: 100%; min-height: 48px; padding: 9px 12px; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-ink); font: inherit; }
+  textarea { min-height: 100px; resize: vertical; }
   .tool-panel h2 { margin: 30px 0 16px; font-size: 1.35rem; letter-spacing: -.025em; }
   .choices { display: grid; gap: 10px; }
-  .choice, .secondary { min-height: 48px; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-ink); text-align: left; font: inherit; font-weight: 650; cursor: pointer; }
-  .choice:hover, .choice:focus-visible { border-color: var(--color-teal); outline-color: var(--color-teal); }
+  .choice, .primary, .secondary { min-height: 48px; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-ink); text-align: left; font: inherit; font-weight: 650; cursor: pointer; }
+  .choice:hover, .choice:focus-visible, .primary:hover, .primary:focus-visible { border-color: var(--color-teal); outline-color: var(--color-teal); }
+  .context-panel { margin-top: 24px; padding: 22px; border: 1px solid var(--color-border); border-radius: 4px; background: #F8FAFB; }
+  .context-panel h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  .context-intro { margin: 0 0 18px; color: var(--color-muted); line-height: 1.6; }
+  .context-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .context-grid label { min-width: 0; }
+  .context-grid input, .context-grid textarea { display: block; margin-top: 7px; font-weight: 400; }
+  .full-field { grid-column: 1 / -1; }
+  .primary { margin-top: 18px; background: var(--color-ink); color: white; }
   .result { margin-top: 28px; padding: 22px; background: #F0F4F5; border-radius: 4px; }
   .result h3 { margin: 0 0 10px; font-size: 1.35rem; }
+  .result h4 { margin: 22px 0 8px; }
   .result p { line-height: 1.7; }
-  .result li { margin: 9px 0; }
+  .result li { margin: 9px 0; overflow-wrap: anywhere; }
   .result a { color: var(--color-teal); }
+  .context-note { color: var(--color-muted); font-size: .88rem; }
   .secondary { margin-top: 12px; background: transparent; }
   .disclaimer { margin-top: 20px; color: var(--color-muted); font-size: .88rem; }
-  @media (max-width: 640px) { .tool-shell { padding-top: 38px; } }
+  @media (max-width: 640px) {
+    .tool-shell { padding-top: 38px; }
+    .context-grid { grid-template-columns: 1fr; }
+    .full-field { grid-column: auto; }
+  }
 </style>
