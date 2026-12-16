@@ -135,16 +135,42 @@
     "question": "How many experiences are affected?",
     "choices": [
       {
-        "label": "Only one experience",
-        "note": "Try another experience and record the affected experience and any message shown. Avoid assuming an account restriction without a specific notice."
+        "label": "Only one experience fails",
+        "note": "A single-experience pattern can point to an experience-specific loading problem, but does not prove the cause.",
+        "result": {
+          "title": "Compare another experience and record the affected one",
+          "body": "Try a second, unrelated experience. If it loads, record the affected experience name, loading stage, time and any message, then use the experience's available creator/support channel. Roblox notes that an individual experience can be faulty; this comparison does not establish why it fails.",
+          "evidenceLabel": "Official Roblox connection guidance + pattern-based triage",
+          "sources": [
+            "roblox-connection"
+          ]
+        }
       },
       {
-        "label": "Several experiences",
-        "note": "Check Roblox service status, compare another network where practical, and record whether the same loading stage fails each time."
+        "label": "Several experiences fail",
+        "note": "A broader pattern makes service and network checks useful, but does not identify a specific fault.",
+        "result": {
+          "title": "Check Roblox status and compare another network",
+          "body": "Check Roblox service status and, if practical, compare Wi-Fi with mobile data. Record whether other online apps are affected and whether the same loading stage fails across experiences. These checks help narrow the scope; they do not prove the cause is Roblox, the ISP or the device.",
+          "evidenceLabel": "Official Roblox service and connection guidance",
+          "sources": [
+            "roblox-status",
+            "roblox-connection"
+          ]
+        }
       },
       {
         "label": "The Roblox app itself will not load",
-        "note": "Check for an official app update and service notice. Record the device, app version and exact stage where loading stops before trying disruptive fixes."
+        "note": "Separate an app-startup failure from an experience join failure before changing settings.",
+        "result": {
+          "title": "Check app version, service status and the exact failure stage",
+          "body": "Check the official app store for an update and review Roblox service status. Record the installed app version, device OS version, exact message and whether the app stops before the home screen or while opening an experience. Use the matching Roblox error-code guidance or contact Roblox Support; avoid clearing app data or reinstalling before preserving account-recovery details.",
+          "evidenceLabel": "Official Roblox error-code and service guidance",
+          "sources": [
+            "roblox-errors",
+            "roblox-status"
+          ]
+        }
       }
     ]
   },
