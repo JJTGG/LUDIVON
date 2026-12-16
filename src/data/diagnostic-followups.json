@@ -1,0 +1,121 @@
+{
+  "free-fire|Stuttering or unstable frame rate": {
+    "question": "When is the frame-rate problem most noticeable?",
+    "choices": [
+      {
+        "label": "As soon as gameplay starts",
+        "note": "Compare a repeatable scene after closing unnecessary high-load apps. If the same scene is consistently affected, change one supported graphics setting at a time and compare again."
+      },
+      {
+        "label": "After playing for several minutes",
+        "note": "Let the device cool naturally, then compare a shorter session. A problem that appears during sustained play is worth checking against device temperature and thermal behaviour, but timing alone does not prove thermal throttling."
+      },
+      {
+        "label": "Mostly during busy scenes or fights",
+        "note": "Compare a quiet scene with a similarly repeatable busy scene. Keep the test conditions consistent and lower one in-game graphics option at a time if available."
+      }
+    ]
+  },
+  "free-fire|The phone gets hot and performance drops": {
+    "question": "When does the phone become noticeably hot?",
+    "choices": [
+      {
+        "label": "Mainly while charging and playing",
+        "note": "Avoid combining charging with demanding gameplay where practical. Stop if the device becomes uncomfortably hot and follow the device maker's safety guidance."
+      },
+      {
+        "label": "After a longer gaming session",
+        "note": "Stop playing and let the device cool naturally before testing again. Compare a shorter session; do not use a refrigerator, freezer or other extreme cooling method."
+      },
+      {
+        "label": "Very quickly, even in a short session",
+        "note": "Stop the test if the device becomes unusually hot. Check for other high-load activity and consult the device manufacturer's support guidance if rapid heating persists outside the game."
+      }
+    ]
+  },
+  "free-fire|High ping, lag or disconnections": {
+    "question": "Where else do you notice connection problems?",
+    "choices": [
+      {
+        "label": "Other apps or websites are affected too",
+        "note": "Investigate the device's broader connection first. Compare another network where practical and check whether other devices on the same network are affected."
+      },
+      {
+        "label": "Only Free Fire seems affected",
+        "note": "Check the game's official support information and compare another network where practical. A normal speed-test result does not establish that the route to the game service is stable."
+      },
+      {
+        "label": "It happens only at certain times",
+        "note": "Record the time, network type and whether other services are affected. Repeating the comparison at another time can help separate a local connection pattern from a game-specific issue."
+      }
+    ]
+  },
+  "efootball|Only during online matches": {
+    "question": "What happens when you change network?",
+    "choices": [
+      {
+        "label": "It improves on a different network",
+        "note": "Compare the original and alternate networks again under similar conditions. Focus on local network quality and stability before changing graphics settings."
+      },
+      {
+        "label": "It happens on more than one network",
+        "note": "Record match times and exact symptoms, then check Konami's official support notices. Multiple affected networks do not by themselves identify the cause."
+      },
+      {
+        "label": "I have not tested another network",
+        "note": "If practical, compare Wi-Fi with mobile data in a similar match scenario. Avoid large background downloads during the comparison."
+      }
+    ]
+  },
+  "efootball|The app crashes, freezes or will not launch": {
+    "question": "At what point does the app fail?",
+    "choices": [
+      {
+        "label": "Before reaching the main menu",
+        "note": "Check official service notices and confirm the app is current in its official store. Record any error shown before attempting data-clearing or reinstall steps."
+      },
+      {
+        "label": "After a recent game update",
+        "note": "Record the installed game version and exact failure message, then check Konami's current notices. Avoid assuming the update is the cause without comparing the timing and available notices."
+      },
+      {
+        "label": "During menus or matches",
+        "note": "Note whether the failure is repeatable in one area or across the app. Check available storage and device temperature, and preserve account-recovery details before considering destructive app actions."
+      }
+    ]
+  },
+  "roblox|Error 266 or 279 / ID 17": {
+    "question": "Does the join failure affect one experience or several?",
+    "choices": [
+      {
+        "label": "Only one experience",
+        "note": "Try another experience and record the affected experience and exact error. A single-experience pattern is useful context, but it does not prove the creator or server is responsible."
+      },
+      {
+        "label": "Several different experiences",
+        "note": "Compare Wi-Fi and mobile data, check Roblox service status, and record whether the issue changes across networks."
+      },
+      {
+        "label": "Almost every experience",
+        "note": "Check Roblox service status and compare another network where practical. Keep the exact error code; do not treat a connection error as evidence of an account ban."
+      }
+    ]
+  },
+  "roblox|No error code; loading fails": {
+    "question": "How many experiences are affected?",
+    "choices": [
+      {
+        "label": "Only one experience",
+        "note": "Try another experience and record the affected experience and any message shown. Avoid assuming an account restriction without a specific notice."
+      },
+      {
+        "label": "Several experiences",
+        "note": "Check Roblox service status, compare another network where practical, and record whether the same loading stage fails each time."
+      },
+      {
+        "label": "The Roblox app itself will not load",
+        "note": "Check for an official app update and service notice. Record the device, app version and exact stage where loading stops before trying disruptive fixes."
+      }
+    ]
+  }
+}
