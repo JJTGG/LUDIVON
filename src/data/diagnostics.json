@@ -1,0 +1,179 @@
+{
+  "status": "draft",
+  "notice": "Research preview. These paths are starting points, not guaranteed diagnoses. Check the linked official guidance and preserve your account and device data.",
+  "sources": [
+    {
+      "id": "android-thermal",
+      "title": "Android game performance and thermal behaviour",
+      "url": "https://developer.android.com/games/optimize/vitals/slow-session",
+      "type": "official"
+    },
+    {
+      "id": "freefire-support",
+      "title": "Garena Free Fire Support",
+      "url": "https://ffsupport.garena.com/",
+      "type": "official"
+    },
+    {
+      "id": "efootball-support",
+      "title": "Konami eFootball support",
+      "url": "https://www.konami.com/efootball/support/cs/en/",
+      "type": "official"
+    },
+    {
+      "id": "roblox-266",
+      "title": "Roblox Error 266: connection timed out",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/36791931809812-Error-Code-266-Your-connection-timed-out-Check-your-internet-connection-and-try-again",
+      "type": "official"
+    },
+    {
+      "id": "roblox-267",
+      "title": "Roblox Error 267: banned from an experience",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/39673275045140-Error-Code-267-Banned-from-an-Experience",
+      "type": "official"
+    },
+    {
+      "id": "roblox-279",
+      "title": "Roblox Error 279: failed to connect",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/36794291921684-Error-Code-279-ID-17-Failed-to-connect-to-the-Game",
+      "type": "official"
+    },
+    {
+      "id": "roblox-280",
+      "title": "Roblox Error 280: client version",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/36792120219284-Error-Code-280-Your-version-of-Roblox-may-be-out-of-date-Please-update-Roblox-and-try-again",
+      "type": "official"
+    },
+    {
+      "id": "roblox-524",
+      "title": "Roblox Error 524: permission to join",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/41933144508180-Error-Code-524-You-do-not-have-permission-to-join-this-game",
+      "type": "official"
+    },
+    {
+      "id": "roblox-status",
+      "title": "Roblox service status",
+      "url": "https://status.roblox.com/",
+      "type": "official"
+    }
+  ],
+  "games": [
+    {
+      "id": "free-fire",
+      "name": "Free Fire",
+      "platform": "Android",
+      "question": "What best describes the problem?",
+      "options": [
+        {
+          "label": "Stuttering or unstable frame rate",
+          "title": "Investigate performance load",
+          "body": "Lower in-game graphics settings one step at a time, close unnecessary high-load apps, and compare the same training or gameplay scenario. A supported device can still struggle under sustained load. Do not install third-party FPS boosters.",
+          "sources": [
+            "android-thermal",
+            "freefire-support"
+          ]
+        },
+        {
+          "label": "The phone gets hot and performance drops",
+          "title": "Check for thermal throttling",
+          "body": "Stop and let the phone cool naturally. Remove charging load where safe, avoid direct sunlight, and compare a shorter session after cooling. Do not use a refrigerator, freezer, or extreme cooling method.",
+          "sources": [
+            "android-thermal",
+            "freefire-support"
+          ]
+        },
+        {
+          "label": "High ping, lag or disconnections",
+          "title": "Separate network instability from rendering lag",
+          "body": "Compare Wi-Fi and mobile data where practical, pause large downloads, and check whether other online services are affected. A speed-test result alone does not prove the route to a game server is stable.",
+          "sources": [
+            "freefire-support"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "efootball",
+      "name": "eFootball Mobile",
+      "platform": "Android / iOS",
+      "question": "When does the issue happen?",
+      "options": [
+        {
+          "label": "Only during online matches",
+          "title": "Investigate connection quality first",
+          "body": "Compare another network, pause background transfers, and note whether the issue occurs across multiple matches. Record the exact error and time; do not assume device graphics settings will fix server or route instability.",
+          "sources": [
+            "efootball-support"
+          ]
+        },
+        {
+          "label": "Menus or matches stutter / frame rate drops",
+          "title": "Investigate device load and heat",
+          "body": "Restart the app, close unnecessary background activity, check available storage, and compare performance before and after the device cools. Change one supported graphics option at a time.",
+          "sources": [
+            "android-thermal",
+            "efootball-support"
+          ]
+        },
+        {
+          "label": "The app crashes, freezes or will not launch",
+          "title": "Check app state and official notices",
+          "body": "Check the official support notices, confirm the app is updated through its official store, restart the device, and capture the exact error. Avoid clearing app data or reinstalling until you understand whether local data or account access could be affected.",
+          "sources": [
+            "efootball-support"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "platform": "Android",
+      "question": "Which join error or symptom do you see?",
+      "options": [
+        {
+          "label": "Error 266 or 279 / ID 17",
+          "title": "Likely connection-establishment issue",
+          "body": "Check connection stability, compare Wi-Fi and mobile data, and see whether multiple experiences are affected. These codes concern connection failures; they do not establish that your account is banned.",
+          "sources": [
+            "roblox-266",
+            "roblox-279",
+            "roblox-status"
+          ]
+        },
+        {
+          "label": "Error 267",
+          "title": "Experience-specific ban",
+          "body": "Roblox describes Error 267 as a ban applied by an experience creator. Contact that experience's creator through its available channels. Do not treat this as a general internet failure.",
+          "sources": [
+            "roblox-267"
+          ]
+        },
+        {
+          "label": "Error 524",
+          "title": "Check experience or private-server permissions",
+          "body": "Check whether the experience or private server permits your account, whether an invitation is required, and whether the server is available. Do not assume the error proves your internet connection is faulty.",
+          "sources": [
+            "roblox-524"
+          ]
+        },
+        {
+          "label": "Error 280",
+          "title": "Check the Roblox client version",
+          "body": "Check for an update through the official app store. Avoid unofficial APKs. If the app is current and the error continues, follow Roblox's support guidance.",
+          "sources": [
+            "roblox-280"
+          ]
+        },
+        {
+          "label": "No error code; loading fails",
+          "title": "Narrow down where the failure occurs",
+          "body": "Try another experience, check the official service status, and record the exact message and whether the problem affects one or many experiences. Do not guess at account restrictions without evidence.",
+          "sources": [
+            "roblox-status"
+          ]
+        }
+      ]
+    }
+  ]
+}

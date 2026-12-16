@@ -25,6 +25,12 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Test diagnostic data
+        run: npm run test:diagnostics
+
+      - name: Validate diagnostic evidence
+        run: npm run validate:diagnostics
+
       - name: Run Astro diagnostics
         run: npm run check
 

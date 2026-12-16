@@ -7,24 +7,26 @@ interface Props {
   title?: string;
   description?: string;
   indexContent?: boolean;
+  noindex?: boolean;
 }
 
 const {
   title = "LUDIVON — Gaming & Technology Guides",
   description = "Understand your tech. Play smarter. Practical Android gaming and game-specific guides.",
-  indexContent = true
+  indexContent = true,
+  noindex = false
 } = Astro.props;
 
 const indexingEnabled =
   import.meta.env.PUBLIC_INDEXING_ENABLED === "true";
 
-const canonicalUrl = Astro.site
+const canonicalUrl = Astro.site && !noindex
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
 
-const robotsContent = indexingEnabled
-  ? "index, follow"
-  : "noindex, nofollow";
+const robotsContent = noindex
+  ? "noindex, nofollow"
+  : indexingEnabled ? "index, follow" : "noindex, nofollow";
 ---
 
 <!doctype html>
@@ -32,39 +34,27 @@ const robotsContent = indexingEnabled
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
-
     <meta name="theme-color" content="#F7F8FA" />
-
     <meta property="og:site_name" content="LUDIVON" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-
-    {canonicalUrl && (
-      <link rel="canonical" href={canonicalUrl} />
-    )}
-
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <slot name="head" />
   </head>
-
   <body>
-    <a class="skip-link" href="#main-content">
-      Skip to content
-    </a>
-
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <SiteHeader />
-
     <main
       id="main-content"
-      data-pagefind-body={indexContent ? true : undefined}
+      data-pagefind-body={indexContent && !noindex ? true : undefined}
+      data-pagefind-ignore={!indexContent || noindex ? true : undefined}
     >
       <slot />
     </main>
-
     <SiteFooter />
   </body>
 </html>
