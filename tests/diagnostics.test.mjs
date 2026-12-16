@@ -152,3 +152,26 @@ test("troubleshooter renders the selected follow-up branch rather than only its 
 test("troubleshooter does not transmit user-entered context", () => {
   assert.doesNotMatch(troubleshooter, /<form\b|fetch\s*\(|XMLHttpRequest|sendBeacon/);
 });
+
+
+test("Roblox 268 and 277 have separate official-source decision paths", () => {
+  const roblox = data.games.find((game) => game.id === "roblox");
+  for (const [label, sourceId, count] of [["Error 268", "roblox-268", 3], ["Error 277", "roblox-277", 3]]) {
+    const option = roblox.options.find((item) => item.label === label);
+    assert.ok(option, `Missing Roblox option: ${label}`);
+    assert.ok(option.sources.includes(sourceId));
+    const followup = followups[`roblox|${label}`];
+    assert.ok(followup);
+    assert.equal(followup.choices.length, count);
+    assert.equal(new Set(followup.choices.map((choice) => choice.result?.title)).size, count);
+    for (const choice of followup.choices) {
+      assert.ok(choice.result?.title);
+      assert.ok(choice.result?.body);
+      assert.ok(choice.result?.evidenceLabel);
+      assert.ok(choice.result.sources.includes(sourceId));
+      for (const id of choice.result.sources) assert.ok(data.sources.some((source) => source.id === id), id);
+    }
+  }
+  assert.match(followups["roblox|Error 268"].choices[0].result.body, /security protections/i);
+  assert.match(followups["roblox|Error 277"].choices[2].result.body, /does not prove overheating/i);
+});
