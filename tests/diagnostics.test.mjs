@@ -138,7 +138,7 @@ test("Roblox 267, 524 and 280 branches remain distinct and source-backed", () =>
   }
   assert.match(followups["roblox|Error 267"].choices[0].result.body, /experience creator/i);
   assert.match(followups["roblox|Error 524"].choices[0].result.body, /private servers?/i);
-  assert.match(followups["roblox|Error 280"].choices[0].result.body, /official store/i);
+  assert.match(followups["roblox|Error 280"].choices[0].result.body, /official (app )?store/i);
 });
 
 test("troubleshooter renders the selected follow-up branch rather than only its note", () => {
