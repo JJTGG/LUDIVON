@@ -662,6 +662,7 @@
           "body": "Keep the app installed on any device that still has access to the game data. From the mobile app's title screen, open the menu and select General Contact, then use the account/data-transfer inquiry route. Prepare the User ID and relevant proof requested by Konami, but never share passwords or verification codes with anyone.",
           "evidenceLabel": "Official Konami mobile support and account inquiry guidance",
           "sources": [
+            "efootball-account-inquiry",
             "efootball-support",
             "efootball-faq"
           ]
