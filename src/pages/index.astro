@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import diagnosticData from "../data/diagnostics.json";
 
 const [androidArticles, gameArticles] = await Promise.all([
   getCollection(
@@ -28,6 +29,7 @@ const publishedArticles = [
 });
 
 const latestArticles = publishedArticles.slice(0, 4);
+const diagnosticGames = diagnosticData.games;
 
 const androidCount = androidArticles.length;
 const gameCount = gameArticles.length;
@@ -50,83 +52,85 @@ const formatLabel = (value: string) =>
 <SiteLayout>
   <section class="home-intro shell">
     <div class="home-intro-copy">
-      <p class="eyebrow">LUDIVON / GAMING &amp; TECHNOLOGY</p>
+      <p class="eyebrow">LUDIVON / MOBILE GAME SUPPORT</p>
 
       <h1>
-        Understand your tech.
-        <span>Play smarter.</span>
+        Game problems
+        <span>need better answers.</span>
       </h1>
 
       <p class="home-intro-description">
-        Better gaming starts with understanding your device.
-        Explore practical Android gaming advice, solve technical
-        problems and make more informed decisions about the
-        games you play.
+        Start with the game and the problem you are experiencing.
+        Follow focused questions to narrow the next checks, understand
+        what the evidence supports and find the relevant official guidance.
       </p>
 
       <div class="home-actions">
-        <a class="home-action-primary" href="/android-gaming/">
-          Explore Android Gaming
+        <a class="home-action-primary" href="/troubleshooter/">
+          Start a game check
           <span aria-hidden="true">→</span>
         </a>
 
         <a class="home-action-secondary" href="/game-guides/">
-          Browse Game Guides
+          Browse game guides
         </a>
 
-        <a class="home-action-secondary" href="/troubleshooter/">
-          Troubleshooter Preview
+        <a class="home-action-secondary" href="/android-gaming/">
+          Understand Android gaming
         </a>
       </div>
 
       <div class="home-intro-note">
         <span class="home-note-marker" aria-hidden="true"></span>
         <p>
-          Practical guidance for budget and mid-range Android devices.
+          Diagnostic research preview currently covers:
+          {diagnosticGames.map((game, index) => (
+            <span>{index > 0 ? ", " : " "}{game.name}</span>
+          ))}.
         </p>
       </div>
     </div>
 
     <aside class="home-editorial-panel">
       <div class="home-panel-topline">
-        <span>THE LUDIVON APPROACH</span>
+        <span>HOW LUDIVON CHECKS A PROBLEM</span>
         <span>01 / 03</span>
       </div>
 
       <div class="home-panel-main">
-        <p class="home-panel-overline">Not just another gaming page</p>
+        <p class="home-panel-overline">A structured starting point</p>
 
         <h2>
-          Know what your device can do.
-          Understand what it cannot.
+          Start with the symptom.
+          Narrow the next check.
         </h2>
 
         <p>
-          We focus on useful explanations, realistic guidance
-          and the details that make technical advice applicable
-          to your actual device.
+          Choose a game and a problem, answer a focused follow-up,
+          then review suggested checks and their supporting sources.
+          The result is guidance, not a confirmed diagnosis.
         </p>
       </div>
 
       <div class="home-panel-principles">
         <div>
           <span>01</span>
-          <p>Understand performance</p>
+          <p>Identify the game and symptom</p>
         </div>
 
         <div>
           <span>02</span>
-          <p>Make informed settings choices</p>
+          <p>Use follow-ups to narrow the path</p>
         </div>
 
         <div>
           <span>03</span>
-          <p>Troubleshoot with context</p>
+          <p>Review checks and supporting evidence</p>
         </div>
       </div>
 
       <div class="home-panel-bottom">
-        <span>INDEPENDENT PUBLICATION</span>
+        <span>DIAGNOSTIC RESEARCH PREVIEW</span>
         <span>FROM TGG HUB</span>
       </div>
     </aside>
