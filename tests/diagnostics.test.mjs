@@ -175,3 +175,21 @@ test("Roblox 268 and 277 have separate official-source decision paths", () => {
   assert.match(followups["roblox|Error 268"].choices[0].result.body, /security protections/i);
   assert.match(followups["roblox|Error 277"].choices[2].result.body, /do not infer thermal throttling/i);
 });
+
+
+test("Roblox no-code loading follow-up has distinct source-backed outcomes", () => {
+  const followup = followups["roblox|No error code; loading fails"];
+  assert.ok(followup);
+  assert.equal(followup.choices.length, 3);
+  assert.equal(new Set(followup.choices.map((choice) => choice.result?.title)).size, 3);
+  for (const choice of followup.choices) {
+    assert.ok(choice.result?.title);
+    assert.ok(choice.result?.body);
+    assert.ok(choice.result?.evidenceLabel);
+    assert.ok(choice.result.sources.length > 0);
+    for (const id of choice.result.sources) assert.ok(data.sources.some((source) => source.id === id), id);
+  }
+  assert.match(followup.choices[0].result.body, /second, unrelated experience/i);
+  assert.match(followup.choices[1].result.body, /service status/i);
+  assert.match(followup.choices[2].result.body, /app version/i);
+});
