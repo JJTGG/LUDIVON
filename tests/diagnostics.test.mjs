@@ -85,6 +85,35 @@ test("troubleshooter renders optional follow-ups and skip path", () => {
   assert.match(troubleshooter, /selectedFollowupNote/);
 });
 
+
+test("Roblox 266/279 follow-up choices produce distinct, source-backed branches", () => {
+  const followup = followups["roblox|Error 266 or 279 / ID 17"];
+  assert.ok(followup, "Roblox connection follow-up exists");
+  const outcomes = followup.choices.map((choice) => choice.result);
+  assert.equal(outcomes.length, 3);
+  for (const outcome of outcomes) {
+    assert.ok(outcome?.title);
+    assert.ok(outcome?.body);
+    assert.ok(outcome?.evidenceLabel);
+    assert.ok(outcome.sources.length > 0);
+    for (const sourceId of outcome.sources) {
+      assert.ok(data.sources.some((source) => source.id === sourceId), sourceId);
+    }
+  }
+  assert.equal(new Set(outcomes.map((outcome) => outcome.title)).size, outcomes.length);
+  assert.match(outcomes[0].body, /second, unrelated experience/i);
+  assert.match(outcomes[1].body, /different connection/i);
+  assert.match(outcomes[2].body, /date and time/i);
+});
+
+test("troubleshooter renders the selected follow-up branch rather than only its note", () => {
+  assert.match(troubleshooter, /selectedFollowupResult = choice\.result/);
+  assert.match(troubleshooter, /guidance\?\.title/);
+  assert.match(troubleshooter, /guidance\?\.body/);
+  assert.match(troubleshooter, /guidance\?\.sources/);
+  assert.match(troubleshooter, /result-evidence/);
+});
+
 test("troubleshooter does not transmit user-entered context", () => {
   assert.doesNotMatch(troubleshooter, /<form\b|fetch\s*\(|XMLHttpRequest|sendBeacon/);
 });
