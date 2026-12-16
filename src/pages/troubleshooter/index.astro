@@ -37,8 +37,8 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       </section>
 
       <section id="context-panel" class="context-panel" hidden aria-labelledby="context-heading">
-        <h3 id="context-heading">Add device and version context</h3>
-        <p class="context-intro">These details are optional. Enter what you know; do not guess at a version number.</p>
+        <h3 id="context-heading">Add details for a support handoff</h3>
+        <p class="context-intro">These details do not change the diagnostic recommendation or verify device compatibility yet. They help you prepare a more useful report if you need to contact the game publisher or device maker. Enter only what you know.</p>
         <div class="context-grid">
           <label for="device-model">Device model <span>(optional)</span>
             <input id="device-model" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Samsung Galaxy A15" />
@@ -67,9 +67,22 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
         <p id="followup-result" class="followup-result" hidden></p>
         <h4>Evidence and official guidance</h4>
         <ul id="result-sources"></ul>
-        <h4>Context you provided</h4>
+        <h4>Details you supplied</h4>
         <ul id="result-context"></ul>
-        <p class="context-note">Your entries stay in this page and are not submitted to LUDIVON. This draft does not claim device- or version-specific compatibility unless supporting evidence is available.</p>
+        <section class="handoff-panel" aria-labelledby="handoff-heading">
+          <h4 id="handoff-heading">Prepare a support handoff</h4>
+          <p class="context-note">Create a structured summary you can copy into a publisher or device-support request. It includes your selected symptom, follow-up, checks, device details and source links. Nothing is sent automatically.</p>
+          <button id="prepare-handoff" type="button" class="secondary">Prepare support summary</button>
+          <div id="handoff-output" hidden>
+            <label for="handoff-summary">Support summary <span>(generated on this device)</span></label>
+            <textarea id="handoff-summary" rows="12" readonly></textarea>
+            <div class="context-actions">
+              <button id="copy-handoff" type="button" class="primary">Copy summary</button>
+              <p id="handoff-status" class="context-note" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+        <p class="context-note">Your entries stay in this page and are not submitted to LUDIVON. Device-specific compatibility is not currently assessed.</p>
         <button id="reset" type="button" class="secondary">Choose another symptom</button>
       </section>
     </div>
@@ -116,11 +129,17 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   const followupResult = document.querySelector<HTMLParagraphElement>("#followup-result")!;
   const resultSources = document.querySelector<HTMLUListElement>("#result-sources")!;
   const resultContext = document.querySelector<HTMLUListElement>("#result-context")!;
+  const prepareHandoff = document.querySelector<HTMLButtonElement>("#prepare-handoff")!;
+  const handoffOutput = document.querySelector<HTMLDivElement>("#handoff-output")!;
+  const handoffSummary = document.querySelector<HTMLTextAreaElement>("#handoff-summary")!;
+  const copyHandoff = document.querySelector<HTMLButtonElement>("#copy-handoff")!;
+  const handoffStatus = document.querySelector<HTMLParagraphElement>("#handoff-status")!;
   const reset = document.querySelector<HTMLButtonElement>("#reset")!;
 
   let selectedOption: Option | undefined;
   let activeFollowup: Followup | undefined;
   let selectedFollowupNote = "";
+  let selectedFollowupLabel = "";
   let selectedFollowupResult: DiagnosticResult | undefined;
 
   function showContext() {
@@ -134,6 +153,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   function beginFollowup(game: Game, option: Option) {
     selectedOption = option;
     selectedFollowupNote = "";
+    selectedFollowupLabel = "";
     selectedFollowupResult = undefined;
     result.hidden = true;
     activeFollowup = followups[game.id + "|" + option.label];
@@ -154,6 +174,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       button.className = "choice";
       button.textContent = choice.label;
       button.addEventListener("click", () => {
+        selectedFollowupLabel = choice.label;
         selectedFollowupNote = choice.note;
         selectedFollowupResult = choice.result;
         showContext();
@@ -170,6 +191,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     selectedOption = undefined;
     activeFollowup = undefined;
     selectedFollowupNote = "";
+    selectedFollowupLabel = "";
     selectedFollowupResult = undefined;
     followupPanel.hidden = true;
     contextPanel.hidden = true;
@@ -201,6 +223,9 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 
   function showResult() {
     if (!selectedOption) return;
+    handoffOutput.hidden = true;
+    handoffSummary.value = "";
+    handoffStatus.textContent = "";
     const guidance = selectedFollowupResult;
     resultTitle.textContent = guidance?.title ?? selectedOption.title;
     resultBody.textContent = guidance?.body ?? selectedOption.body;
@@ -243,9 +268,71 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  function buildSupportSummary() {
+    const game = data.games.find((item) => item.id === select.value);
+    if (!game || !selectedOption) return "";
+    const guidance = selectedFollowupResult;
+    const sourceIds = guidance?.sources ?? selectedOption.sources;
+    const sourceLines = sourceIds.map((id) => {
+      const source = data.sources.find((item) => item.id === id);
+      return source ? "- " + source.title + ": " + source.url : "";
+    }).filter(Boolean);
+    const fields = [
+      ["Device model", deviceModel.value.trim()],
+      ["Operating system", osVersion.value.trim()],
+      ["Game version", gameVersion.value.trim()],
+      ["Additional observations", extraContext.value.trim()]
+    ];
+    return [
+      "LUDIVON — USER-PREPARED SUPPORT SUMMARY",
+      "",
+      "Game: " + game.name,
+      "Platform listed by LUDIVON: " + (game.platform ?? "Not specified"),
+      "Reported symptom: " + selectedOption.label,
+      activeFollowup ? "Follow-up question: " + activeFollowup.question : "",
+      selectedFollowupLabel ? "Selected answer: " + selectedFollowupLabel : "Follow-up: skipped or unavailable",
+      selectedFollowupNote ? "Follow-up observation: " + selectedFollowupNote : "",
+      "",
+      "Suggested next check: " + (guidance?.title ?? selectedOption.title),
+      guidance?.body ?? selectedOption.body,
+      "Evidence assessment: " + (guidance?.evidenceLabel ?? "General guidance — not a confirmed diagnosis."),
+      "",
+      "USER-PROVIDED CONTEXT",
+      ...fields.filter(([, value]) => value).map(([label, value]) => label + ": " + value),
+      "",
+      "SOURCES",
+      ...sourceLines,
+      "",
+      "This summary was prepared locally by the user. LUDIVON has not received these details and has not verified device-specific compatibility or confirmed the cause."
+    ].filter((line) => line !== undefined).join("\n");
+  }
+
+  prepareHandoff.addEventListener("click", () => {
+    handoffSummary.value = buildSupportSummary();
+    handoffOutput.hidden = !handoffSummary.value;
+    handoffStatus.textContent = handoffSummary.value ? "Summary ready. Review it before sharing." : "Choose a game symptom first.";
+    if (handoffSummary.value) {
+      handoffSummary.focus();
+      handoffSummary.select();
+    }
+  });
+
+  copyHandoff.addEventListener("click", async () => {
+    if (!handoffSummary.value) return;
+    try {
+      await navigator.clipboard.writeText(handoffSummary.value);
+      handoffStatus.textContent = "Copied. Review the summary before sending it.";
+    } catch {
+      handoffSummary.focus();
+      handoffSummary.select();
+      handoffStatus.textContent = "Automatic copy is unavailable here. The summary is selected; use your device's Copy command.";
+    }
+  });
+
   select.addEventListener("change", render);
   skipFollowup.addEventListener("click", () => {
     selectedFollowupNote = "";
+    selectedFollowupLabel = "";
     selectedFollowupResult = undefined;
     showContext();
   });
