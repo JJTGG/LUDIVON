@@ -4,15 +4,39 @@
     "choices": [
       {
         "label": "As soon as gameplay starts",
-        "note": "Compare a repeatable scene after closing unnecessary high-load apps. If the same scene is consistently affected, change one supported graphics setting at a time and compare again."
+        "note": "Use a repeatable scene and change one graphics setting at a time.",
+        "result": {
+          "title": "Establish a baseline and reduce graphics load carefully",
+          "body": "Repeat the same scene after closing unnecessary background apps. Lower graphics quality one step and compare again. Garena recommends reducing graphics quality, closing background apps and checking device requirements. This is a controlled comparison, not proof that the device is incompatible or a promise of a specific FPS.",
+          "evidenceLabel": "Official Garena Game Lag guidance",
+          "sources": [
+            "freefire-game-lag"
+          ]
+        }
       },
       {
         "label": "After playing for several minutes",
-        "note": "Let the device cool naturally, then compare a shorter session. A problem that appears during sustained play is worth checking against device temperature and thermal behaviour, but timing alone does not prove thermal throttling."
+        "note": "A sustained-load pattern is worth comparing after the device cools, but timing alone does not prove thermal throttling.",
+        "result": {
+          "title": "Compare performance before and after natural cooling",
+          "body": "Stop the session and let the device cool naturally. Then repeat a shorter session under similar conditions, without charging if practical. Android documents how thermal state can affect sustained game performance, but this symptom alone does not confirm thermal throttling. Do not use a refrigerator, freezer or extreme cooling method.",
+          "evidenceLabel": "Android thermal-performance guidance + cautious symptom comparison",
+          "sources": [
+            "android-thermal"
+          ]
+        }
       },
       {
         "label": "Mostly during busy scenes or fights",
-        "note": "Compare a quiet scene with a similarly repeatable busy scene. Keep the test conditions consistent and lower one in-game graphics option at a time if available."
+        "note": "Compare a repeatable quiet scene with a similarly repeatable busy scene.",
+        "result": {
+          "title": "Test whether scene complexity changes performance",
+          "body": "Compare a quiet area and a busy fight under similar conditions. Lower one supported graphics option at a time and repeat the comparison. Garena recommends reducing graphics quality and closing background apps; the comparison does not identify a particular hardware bottleneck.",
+          "evidenceLabel": "Official Garena Game Lag guidance",
+          "sources": [
+            "freefire-game-lag"
+          ]
+        }
       }
     ]
   },
@@ -21,32 +45,81 @@
     "choices": [
       {
         "label": "Mainly while charging and playing",
-        "note": "Avoid combining charging with demanding gameplay where practical. Stop if the device becomes uncomfortably hot and follow the device maker's safety guidance."
+        "note": "Avoid combining charging with demanding gameplay where practical.",
+        "result": {
+          "title": "Separate charging load from gameplay load",
+          "body": "Stop if the device becomes uncomfortably hot. Let it cool naturally, then compare a short session without charging where practical. Keep the device out of direct sunlight and follow the manufacturer's temperature warnings. This comparison can show whether charging coincides with the heat; it does not prove a battery fault.",
+          "evidenceLabel": "Android thermal guidance + safe controlled comparison",
+          "sources": [
+            "android-thermal"
+          ]
+        }
       },
       {
         "label": "After a longer gaming session",
-        "note": "Stop playing and let the device cool naturally before testing again. Compare a shorter session; do not use a refrigerator, freezer or other extreme cooling method."
+        "note": "A sustained session can expose thermal or power limits, but does not establish the cause by itself.",
+        "result": {
+          "title": "Check sustained performance after the device cools",
+          "body": "Stop playing and allow the phone to cool naturally. Compare a shorter session with similar settings and conditions. Android's game-performance guidance explains that thermal state can affect sustained performance. Do not use extreme cooling or continue playing through device temperature warnings.",
+          "evidenceLabel": "Android thermal-performance guidance",
+          "sources": [
+            "android-thermal"
+          ]
+        }
       },
       {
         "label": "Very quickly, even in a short session",
-        "note": "Stop the test if the device becomes unusually hot. Check for other high-load activity and consult the device manufacturer's support guidance if rapid heating persists outside the game."
+        "note": "Treat unusually rapid heating as a device-safety concern, not just a game optimisation issue.",
+        "result": {
+          "title": "Stop the test and check device safety",
+          "body": "Stop gameplay if the device becomes unusually hot, especially if it heats rapidly while idle or during light use. Let it cool naturally and consult the device manufacturer's support guidance if the pattern persists. Do not continue repeated stress tests to reproduce the symptom.",
+          "evidenceLabel": "Android thermal guidance + device-safety triage",
+          "sources": [
+            "android-thermal"
+          ]
+        }
       }
     ]
   },
   "free-fire|High ping, lag or disconnections": {
-    "question": "Where else do you notice connection problems?",
+    "question": "What does the in-game ping and connection pattern look like?",
     "choices": [
       {
-        "label": "Other apps or websites are affected too",
-        "note": "Investigate the device's broader connection first. Compare another network where practical and check whether other devices on the same network are affected."
+        "label": "Ping is high or changes sharply",
+        "note": "Garena identifies unstable connections, shared Wi-Fi load and background downloads as common contributors.",
+        "result": {
+          "title": "Test network stability and competing traffic",
+          "body": "Pause large downloads and streaming on the same network, close background apps, then compare Wi-Fi with mobile data where practical. Record the in-game ping before and after. Garena describes 150 ms and below as ideal; a single speed test does not prove the route to the game server is stable.",
+          "evidenceLabel": "Official Garena Connection Issues guidance",
+          "sources": [
+            "freefire-connection"
+          ]
+        }
       },
       {
-        "label": "Only Free Fire seems affected",
-        "note": "Check the game's official support information and compare another network where practical. A normal speed-test result does not establish that the route to the game service is stable."
+        "label": "Ping is 150 ms or below but gameplay still stutters",
+        "note": "Garena says low ping with lag should be investigated as something other than a connection issue.",
+        "result": {
+          "title": "Switch to performance diagnostics",
+          "body": "Keep the network unchanged for a repeatable comparison. Lower one graphics setting, close unnecessary background apps and compare the same scene. Garena explicitly distinguishes low-ping lag from connection problems; investigate rendering and device load rather than repeatedly changing networks.",
+          "evidenceLabel": "Official Garena Connection Issues and Game Lag guidance",
+          "sources": [
+            "freefire-connection",
+            "freefire-game-lag"
+          ]
+        }
       },
       {
-        "label": "It happens only at certain times",
-        "note": "Record the time, network type and whether other services are affected. Repeating the comparison at another time can help separate a local connection pattern from a game-specific issue."
+        "label": "Other apps or websites also lose connection",
+        "note": "A wider connectivity problem should be investigated before changing game graphics settings.",
+        "result": {
+          "title": "Check the device's broader network connection",
+          "body": "Compare Wi-Fi and mobile data where practical, check whether other devices on the same Wi-Fi are affected, and record the network provider and time of failure. If the problem persists across services, contact the network provider with those observations. This does not establish that the provider is solely responsible.",
+          "evidenceLabel": "Official Garena connection guidance + network-scope triage",
+          "sources": [
+            "freefire-connection"
+          ]
+        }
       }
     ]
   },
@@ -367,6 +440,48 @@
           "evidenceLabel": "Official Roblox Error 277 guidance + cautious symptom triage",
           "sources": [
             "roblox-277"
+          ]
+        }
+      }
+    ]
+  },
+  "free-fire|The game crashes, freezes or will not launch": {
+    "question": "At what point does Free Fire fail?",
+    "choices": [
+      {
+        "label": "Before reaching the lobby",
+        "note": "Record the app version and exact failure message before trying disruptive changes.",
+        "result": {
+          "title": "Check app state and preserve the startup error",
+          "body": "Check for an update in the official app store, restart the Android device and record the exact message and game version. Garena's crash guidance includes restart, connection, cache and storage checks. Start with the reversible checks; do not clear app data or reinstall until account access and recovery details are secure.",
+          "evidenceLabel": "Official Garena Game Crashes guidance",
+          "sources": [
+            "freefire-crashes"
+          ]
+        }
+      },
+      {
+        "label": "When a match starts, especially after a patch",
+        "note": "Garena documents a specific post-patch client-crash case; confirm that the symptom matches before applying its workaround.",
+        "result": {
+          "title": "Check whether the documented post-patch crash pattern matches",
+          "body": "If the client crashes as a match starts after a patch and shows the documented not-responding or permanent-loading symptom, Garena's article recommends Graphics: Smooth, High FPS: Normal and Auto Scale: Off. Treat this as a targeted workaround for that reported case, not a universal performance setting.",
+          "evidenceLabel": "Official Garena Game Client Crash Issue guidance",
+          "sources": [
+            "freefire-client-crash"
+          ]
+        }
+      },
+      {
+        "label": "During a match or after playing for a while",
+        "note": "Distinguish a full app crash from a disconnect or performance drop.",
+        "result": {
+          "title": "Classify the failure before changing settings",
+          "body": "Record whether the app closes, freezes, shows a not-responding message or returns to the lobby. Note how long the session ran, whether the device was hot, and whether the issue repeats in another mode. Restart the device and check available storage. If it persists, report the reproducible steps and device, OS and game versions to Garena.",
+          "evidenceLabel": "Official Garena Game Crashes and bug-report guidance",
+          "sources": [
+            "freefire-crashes",
+            "freefire-client-crash"
           ]
         }
       }
