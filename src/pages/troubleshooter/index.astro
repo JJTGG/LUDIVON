@@ -1,8 +1,10 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import diagnosticData from "../../data/diagnostics.json";
+import diagnosticFollowups from "../../data/diagnostic-followups.json";
 
 const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
+const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c");
 ---
 
 <SiteLayout
@@ -14,7 +16,7 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   <section class="tool-shell">
     <p class="eyebrow">LUDIVON / INTERACTIVE SUPPORT</p>
     <h1>Game troubleshooter</h1>
-    <p class="intro">Choose a game and the symptom closest to what you are experiencing. Add device and version details to make the context clearer. The result narrows down sensible next checks; it does not claim to identify a guaranteed cause.</p>
+    <p class="intro">Choose a game and the symptom closest to what you are experiencing. A short follow-up can help narrow the next check before you add optional device details. The result is guidance, not a guaranteed diagnosis.</p>
     <div class="preview-notice" role="note">
       <strong>Research preview — draft guidance</strong>
       <p>{diagnosticData.notice}</p>
@@ -26,6 +28,13 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
       </select>
       <h2 id="question">What best describes the problem?</h2>
       <div id="choices" class="choices"></div>
+
+      <section id="followup-panel" class="followup-panel" hidden aria-labelledby="followup-question">
+        <p class="eyebrow">ONE MORE DETAIL</p>
+        <h3 id="followup-question"></h3>
+        <div id="followup-choices" class="choices"></div>
+        <button id="skip-followup" type="button" class="text-button">I'm not sure — skip this question</button>
+      </section>
 
       <section id="context-panel" class="context-panel" hidden aria-labelledby="context-heading">
         <h3 id="context-heading">Add device and version context</h3>
@@ -44,13 +53,17 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
             <textarea id="extra-context" maxlength="500" rows="3" placeholder="For example: the exact error, when the issue started, or whether it affects every match."></textarea>
           </label>
         </div>
-        <button id="show-result" type="button" class="primary">View suggested checks</button>
+        <div class="context-actions">
+          <button id="back-to-followup" type="button" class="secondary" hidden>Back</button>
+          <button id="show-result" type="button" class="primary">View suggested checks</button>
+        </div>
       </section>
 
       <section id="result" class="result" hidden aria-live="polite">
         <p class="eyebrow">SUGGESTED NEXT CHECK</p>
         <h3 id="result-title"></h3>
         <p id="result-body"></p>
+        <p id="followup-result" class="followup-result" hidden></p>
         <h4>Evidence and official guidance</h4>
         <ul id="result-sources"></ul>
         <h4>Context you provided</h4>
@@ -64,20 +77,31 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
 </SiteLayout>
 
 <script type="application/json" id="diagnostic-data" set:html={dataJson}></script>
+<script type="application/json" id="diagnostic-followups" set:html={followupsJson}></script>
 <script>
   type Option = { label: string; title: string; body: string; sources: string[] };
   type Game = { id: string; name: string; question: string; options: Option[] };
   type Source = { id: string; title: string; url: string };
+  type FollowupChoice = { label: string; note: string };
+  type Followup = { question: string; choices: FollowupChoice[] };
   type DiagnosticData = { games: Game[]; sources: Source[] };
+  type FollowupData = Record<string, Followup>;
 
   const dataElement = document.querySelector<HTMLScriptElement>("#diagnostic-data");
-  if (!dataElement) throw new Error("Diagnostic data is missing.");
+  const followupElement = document.querySelector<HTMLScriptElement>("#diagnostic-followups");
+  if (!dataElement || !followupElement) throw new Error("Diagnostic data is missing.");
   const data = JSON.parse(dataElement.textContent ?? "{}") as DiagnosticData;
+  const followups = JSON.parse(followupElement.textContent ?? "{}") as FollowupData;
 
   const select = document.querySelector<HTMLSelectElement>("#game-select")!;
   const question = document.querySelector<HTMLHeadingElement>("#question")!;
   const choices = document.querySelector<HTMLDivElement>("#choices")!;
+  const followupPanel = document.querySelector<HTMLElement>("#followup-panel")!;
+  const followupQuestion = document.querySelector<HTMLHeadingElement>("#followup-question")!;
+  const followupChoices = document.querySelector<HTMLDivElement>("#followup-choices")!;
+  const skipFollowup = document.querySelector<HTMLButtonElement>("#skip-followup")!;
   const contextPanel = document.querySelector<HTMLElement>("#context-panel")!;
+  const backToFollowup = document.querySelector<HTMLButtonElement>("#back-to-followup")!;
   const deviceModel = document.querySelector<HTMLInputElement>("#device-model")!;
   const osVersion = document.querySelector<HTMLInputElement>("#os-version")!;
   const gameVersion = document.querySelector<HTMLInputElement>("#game-version")!;
@@ -86,40 +110,76 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   const result = document.querySelector<HTMLElement>("#result")!;
   const resultTitle = document.querySelector<HTMLHeadingElement>("#result-title")!;
   const resultBody = document.querySelector<HTMLParagraphElement>("#result-body")!;
+  const followupResult = document.querySelector<HTMLParagraphElement>("#followup-result")!;
   const resultSources = document.querySelector<HTMLUListElement>("#result-sources")!;
   const resultContext = document.querySelector<HTMLUListElement>("#result-context")!;
   const reset = document.querySelector<HTMLButtonElement>("#reset")!;
 
   let selectedOption: Option | undefined;
+  let activeFollowup: Followup | undefined;
+  let selectedFollowupNote = "";
 
-  function hideFollowUp() {
-    selectedOption = undefined;
-    contextPanel.hidden = true;
+  function showContext() {
+    followupPanel.hidden = true;
+    contextPanel.hidden = false;
+    backToFollowup.hidden = !activeFollowup;
+    contextPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    deviceModel.focus({ preventScroll: true });
+  }
+
+  function beginFollowup(game: Game, option: Option) {
+    selectedOption = option;
+    selectedFollowupNote = "";
     result.hidden = true;
+    activeFollowup = followups[game.id + "|" + option.label];
+
+    if (!activeFollowup) {
+      showContext();
+      return;
+    }
+
+    contextPanel.hidden = true;
+    followupPanel.hidden = false;
+    followupQuestion.textContent = activeFollowup.question;
+    followupChoices.replaceChildren();
+
+    activeFollowup.choices.forEach((choice) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.textContent = choice.label;
+      button.addEventListener("click", () => {
+        selectedFollowupNote = choice.note;
+        showContext();
+      });
+      followupChoices.append(button);
+    });
+    followupPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    followupChoices.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
   }
 
   function render() {
     const game = data.games.find((item) => item.id === select.value);
     if (!game) return;
-    hideFollowUp();
+    selectedOption = undefined;
+    activeFollowup = undefined;
+    selectedFollowupNote = "";
+    followupPanel.hidden = true;
+    contextPanel.hidden = true;
+    result.hidden = true;
     deviceModel.value = "";
     osVersion.value = "";
     gameVersion.value = "";
     extraContext.value = "";
     question.textContent = game.question;
     choices.replaceChildren();
+
     game.options.forEach((option) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "choice";
       button.textContent = option.label;
-      button.addEventListener("click", () => {
-        selectedOption = option;
-        result.hidden = true;
-        contextPanel.hidden = false;
-        contextPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        deviceModel.focus({ preventScroll: true });
-      });
+      button.addEventListener("click", () => beginFollowup(game, option));
       choices.append(button);
     });
   }
@@ -136,6 +196,8 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
     if (!selectedOption) return;
     resultTitle.textContent = selectedOption.title;
     resultBody.textContent = selectedOption.body;
+    followupResult.textContent = selectedFollowupNote;
+    followupResult.hidden = !selectedFollowupNote;
     resultSources.replaceChildren();
     resultContext.replaceChildren();
 
@@ -173,10 +235,22 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   }
 
   select.addEventListener("change", render);
+  skipFollowup.addEventListener("click", () => {
+    selectedFollowupNote = "";
+    showContext();
+  });
+  backToFollowup.addEventListener("click", () => {
+    if (!activeFollowup) return;
+    contextPanel.hidden = true;
+    followupPanel.hidden = false;
+    followupPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    followupChoices.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+  });
   showResultButton.addEventListener("click", showResult);
   reset.addEventListener("click", () => {
     result.hidden = true;
     contextPanel.hidden = true;
+    followupPanel.hidden = true;
     choices.querySelector<HTMLButtonElement>("button")?.focus();
   });
   render();
@@ -197,13 +271,15 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   .choices { display: grid; gap: 10px; }
   .choice, .primary, .secondary { min-height: 48px; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-ink); text-align: left; font: inherit; font-weight: 650; cursor: pointer; }
   .choice:hover, .choice:focus-visible, .primary:hover, .primary:focus-visible { border-color: var(--color-teal); outline-color: var(--color-teal); }
-  .context-panel { margin-top: 24px; padding: 22px; border: 1px solid var(--color-border); border-radius: 4px; background: #F8FAFB; }
-  .context-panel h3 { margin: 0 0 8px; font-size: 1.2rem; }
+  .followup-panel, .context-panel { margin-top: 24px; padding: 22px; border: 1px solid var(--color-border); border-radius: 4px; background: #F8FAFB; }
+  .followup-panel h3, .context-panel h3 { margin: 0 0 16px; font-size: 1.2rem; }
+  .text-button { margin-top: 15px; padding: 8px 0; border: 0; background: transparent; color: var(--color-teal); font: inherit; font-weight: 700; cursor: pointer; }
   .context-intro { margin: 0 0 18px; color: var(--color-muted); line-height: 1.6; }
   .context-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .context-grid label { min-width: 0; }
   .context-grid input, .context-grid textarea { display: block; margin-top: 7px; font-weight: 400; }
   .full-field { grid-column: 1 / -1; }
+  .context-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .primary { margin-top: 18px; background: var(--color-ink); color: white; }
   .result { margin-top: 28px; padding: 22px; background: #F0F4F5; border-radius: 4px; }
   .result h3 { margin: 0 0 10px; font-size: 1.35rem; }
@@ -211,6 +287,7 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   .result p { line-height: 1.7; }
   .result li { margin: 9px 0; overflow-wrap: anywhere; }
   .result a { color: var(--color-teal); }
+  .followup-result { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--color-border); }
   .context-note { color: var(--color-muted); font-size: .88rem; }
   .secondary { margin-top: 12px; background: transparent; }
   .disclaimer { margin-top: 20px; color: var(--color-muted); font-size: .88rem; }
