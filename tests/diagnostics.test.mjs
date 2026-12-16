@@ -67,6 +67,15 @@ test("every follow-up maps to an existing game symptom", () => {
     for (const choice of followup.choices) {
       assert.ok(choice.label);
       assert.ok(choice.note);
+      if (choice.result) {
+        assert.ok(choice.result.title);
+        assert.ok(choice.result.body);
+        assert.ok(choice.result.evidenceLabel);
+        assert.ok(choice.result.sources.length > 0);
+        for (const sourceId of choice.result.sources) {
+          assert.ok(data.sources.some((source) => source.id === sourceId), sourceId);
+        }
+      }
     }
   }
 });
@@ -104,6 +113,32 @@ test("Roblox 266/279 follow-up choices produce distinct, source-backed branches"
   assert.match(outcomes[0].body, /second, unrelated experience/i);
   assert.match(outcomes[1].body, /different connection/i);
   assert.match(outcomes[2].body, /date and time/i);
+});
+
+test("Roblox 267, 524 and 280 branches remain distinct and source-backed", () => {
+  const expected = [
+    ["roblox|Error 267", 2, "roblox-267"],
+    ["roblox|Error 524", 3, "roblox-524"],
+    ["roblox|Error 280", 3, "roblox-280"]
+  ];
+  for (const [key, count, requiredSource] of expected) {
+    const followup = followups[key];
+    assert.ok(followup, `Missing follow-up: ${key}`);
+    assert.equal(followup.choices.length, count);
+    for (const choice of followup.choices) {
+      assert.ok(choice.result?.title);
+      assert.ok(choice.result?.body);
+      assert.ok(choice.result?.evidenceLabel);
+      assert.ok(choice.result.sources.includes(requiredSource));
+      for (const sourceId of choice.result.sources) {
+        assert.ok(data.sources.some((source) => source.id === sourceId), sourceId);
+      }
+    }
+    assert.equal(new Set(followup.choices.map((choice) => choice.result.title)).size, count);
+  }
+  assert.match(followups["roblox|Error 267"].choices[0].result.body, /experience creator/i);
+  assert.match(followups["roblox|Error 524"].choices[0].result.body, /private-server/i);
+  assert.match(followups["roblox|Error 280"].choices[0].result.body, /official store/i);
 });
 
 test("troubleshooter renders the selected follow-up branch rather than only its note", () => {
