@@ -85,7 +85,7 @@ test("troubleshooter collects device, OS, game-version and symptom context", () 
     assert.match(troubleshooter, new RegExp(`id="${id}"`));
   }
   assert.match(troubleshooter, /Your entries stay in this page and are not submitted to LUDIVON/);
-  assert.match(troubleshooter, /does not claim device- or version-specific compatibility/);
+  assert.match(troubleshooter, /Device-specific compatibility is not currently assessed/);
 });
 
 test("troubleshooter renders optional follow-ups and skip path", () => {
@@ -163,7 +163,7 @@ test("troubleshooter uses optional device details in a local support handoff, no
   assert.match(troubleshooter, /selectedFollowupLabel/);
   assert.match(troubleshooter, /source\.url/);
   assert.match(troubleshooter, /navigator\.clipboard\.writeText/);
-  assert.match(troubleshooter, /not sent automatically/i);
+  assert.match(troubleshooter, /Nothing is sent automatically/i);
   assert.match(troubleshooter, /not received these details/i);
 });
 
