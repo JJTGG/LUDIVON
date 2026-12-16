@@ -73,6 +73,18 @@
       "title": "Roblox Private / VIP Servers FAQ",
       "url": "https://en.help.roblox.com/hc/en-us/articles/205345050-Private-VIP-Servers-FAQ",
       "type": "official"
+    },
+    {
+      "id": "roblox-268",
+      "title": "Roblox Error 268: unexpected client behavior",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/36793498799380-Error-Code-268-You-have-been-kicked-due-to-unexpected-client-behavior",
+      "type": "official"
+    },
+    {
+      "id": "roblox-277",
+      "title": "Roblox Error 277: lost connection to the game server",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/36795858515860-Error-Code-277-Lost-connection-to-the-game-server-please-reconnect-Please-check-your-internet-connection-and-try-again",
+      "type": "official"
     }
   ],
   "games": [
@@ -157,6 +169,22 @@
             "roblox-266",
             "roblox-279",
             "roblox-status"
+          ]
+        },
+        {
+          "label": "Error 268",
+          "title": "Check client state and connection conditions",
+          "body": "Roblox describes Error 268 as unexpected client behaviour that can involve the connection between the app and Roblox servers or conflicts with other applications. On Android, start with a device restart, force-close Roblox, verify date and time, and compare another network where practical. Do not disable security protections or assume the code proves cheating or an account ban.",
+          "sources": [
+            "roblox-268"
+          ]
+        },
+        {
+          "label": "Error 277",
+          "title": "Investigate a lost game-server connection",
+          "body": "Roblox describes Error 277 as a lost connection between the client and game server. Restart the device, force-close Roblox, check date and time, and compare another network where practical. Record whether one or several experiences disconnect; the code alone does not identify whether the device, network path or game server caused it.",
+          "sources": [
+            "roblox-277"
           ]
         },
         {
