@@ -647,7 +647,7 @@
         "note": "Konami states that the same User ID cannot be played simultaneously on another device.",
         "result": {
           "title": "Transfer the account back to the device you intend to use",
-          "body": "Close the game on other devices you control, then use Data Transfer on the intended device with the linked KONAMI ID or platform account. If the KONAMI ID password is the issue, use the official My KONAMI password-reset process. Do not share credentials or repeatedly attempt transfers; Konami notes that monthly transfer limits may apply.",
+          "body": "The same User ID cannot be played simultaneously on another device. Close the game on other devices you control, then use Data Transfer on the intended device with the linked KONAMI ID or platform account. If the KONAMI ID password is the issue, use the official My KONAMI password-reset process. Do not share credentials or repeatedly attempt transfers; Konami notes that monthly transfer limits may apply.",
           "evidenceLabel": "Official Konami eFootball FAQ",
           "sources": [
             "efootball-faq"
