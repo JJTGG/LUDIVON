@@ -153,6 +153,26 @@ test("troubleshooter does not transmit user-entered context", () => {
   assert.doesNotMatch(troubleshooter, /<form\b|fetch\s*\(|XMLHttpRequest|sendBeacon/);
 });
 
+test("troubleshooter uses optional device details in a local support handoff, not diagnosis claims", () => {
+  assert.match(troubleshooter, /These details do not change the diagnostic recommendation/);
+  assert.match(troubleshooter, /function buildSupportSummary\(\)/);
+  assert.match(troubleshooter, /Device model/);
+  assert.match(troubleshooter, /Operating system/);
+  assert.match(troubleshooter, /Game version/);
+  assert.match(troubleshooter, /Additional observations/);
+  assert.match(troubleshooter, /selectedFollowupLabel/);
+  assert.match(troubleshooter, /source\.url/);
+  assert.match(troubleshooter, /navigator\.clipboard\.writeText/);
+  assert.match(troubleshooter, /not sent automatically/i);
+  assert.match(troubleshooter, /not received these details/i);
+});
+
+test("support handoff remains local and does not add a submission endpoint", () => {
+  assert.doesNotMatch(troubleshooter, /fetch\s*\(|XMLHttpRequest|sendBeacon/);
+  assert.match(troubleshooter, /readonly/);
+  assert.match(troubleshooter, /role="status"/);
+});
+
 
 test("Roblox 268 and 277 have separate official-source decision paths", () => {
   const roblox = data.games.find((game) => game.id === "roblox");
