@@ -216,7 +216,9 @@
           "title": "Narrow down where the failure occurs",
           "body": "Try another experience, check the official service status, and record the exact message and whether the problem affects one or many experiences. Do not guess at account restrictions without evidence.",
           "sources": [
-            "roblox-status"
+            "roblox-status",
+            "roblox-connection",
+            "roblox-errors"
           ]
         }
       ]
