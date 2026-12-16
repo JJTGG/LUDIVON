@@ -62,5 +62,5 @@ test("troubleshooter collects device, OS, game-version and symptom context", () 
 });
 
 test("troubleshooter does not transmit user-entered context", () => {
-  assert.doesNotMatch(troubleshooter, /<form\\b|fetch\\s*\\(|XMLHttpRequest|sendBeacon/);
+  assert.doesNotMatch(troubleshooter, /<form\b|fetch\s*\(|XMLHttpRequest|sendBeacon/);
 });
