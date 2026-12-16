@@ -41,17 +41,27 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
 
 <script type="application/json" id="diagnostic-data" set:html={dataJson}></script>
 <script>
-  const data = JSON.parse(document.querySelector("#diagnostic-data").textContent);
-  const select = document.querySelector("#game-select");
-  const question = document.querySelector("#question");
-  const choices = document.querySelector("#choices");
-  const result = document.querySelector("#result");
-  const resultTitle = document.querySelector("#result-title");
-  const resultBody = document.querySelector("#result-body");
-  const resultSources = document.querySelector("#result-sources");
+  type Option = { label: string; title: string; body: string; sources: string[] };
+  type Game = { id: string; name: string; question: string; options: Option[] };
+  type Source = { id: string; title: string; url: string };
+  type DiagnosticData = { games: Game[]; sources: Source[] };
+
+  const dataElement = document.querySelector<HTMLScriptElement>("#diagnostic-data");
+  if (!dataElement) throw new Error("Diagnostic data is missing.");
+  const data = JSON.parse(dataElement.textContent ?? "{}") as DiagnosticData;
+
+  const select = document.querySelector<HTMLSelectElement>("#game-select")!;
+  const question = document.querySelector<HTMLHeadingElement>("#question")!;
+  const choices = document.querySelector<HTMLDivElement>("#choices")!;
+  const result = document.querySelector<HTMLElement>("#result")!;
+  const resultTitle = document.querySelector<HTMLHeadingElement>("#result-title")!;
+  const resultBody = document.querySelector<HTMLParagraphElement>("#result-body")!;
+  const resultSources = document.querySelector<HTMLUListElement>("#result-sources")!;
+  const reset = document.querySelector<HTMLButtonElement>("#reset")!;
 
   function render() {
     const game = data.games.find((item) => item.id === select.value);
+    if (!game) return;
     question.textContent = game.question;
     choices.replaceChildren();
     result.hidden = true;
@@ -65,7 +75,7 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
     });
   }
 
-  function showResult(option) {
+  function showResult(option: Option) {
     resultTitle.textContent = option.title;
     resultBody.textContent = option.body;
     resultSources.replaceChildren();
@@ -86,9 +96,9 @@ const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
   }
 
   select.addEventListener("change", render);
-  document.querySelector("#reset").addEventListener("click", () => {
+  reset.addEventListener("click", () => {
     result.hidden = true;
-    choices.querySelector("button")?.focus();
+    choices.querySelector<HTMLButtonElement>("button")?.focus();
   });
   render();
 </script>
