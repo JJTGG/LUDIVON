@@ -173,5 +173,5 @@ test("Roblox 268 and 277 have separate official-source decision paths", () => {
     }
   }
   assert.match(followups["roblox|Error 268"].choices[0].result.body, /security protections/i);
-  assert.match(followups["roblox|Error 277"].choices[2].result.body, /does not prove overheating/i);
+  assert.match(followups["roblox|Error 277"].choices[2].result.body, /do not infer thermal throttling/i);
 });
