@@ -463,14 +463,14 @@ test("game intelligence source references resolve to dated HTTPS first-party not
     assert.equal(source.authority, "game-publisher");
     assert.equal(source.kind, "official-notice");
     assert.ok(source.publisher);
-    assert.match(source.publishedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
-    assert.match(source.lastVerifiedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
+    assert.match(source.publishedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(source.lastVerifiedAt, /^\d{4}-\d{2}-\d{2}$/);
   }
   for (const game of intelligence.games) {
     for (const record of [...game.releases, ...game.issues]) {
       assert.ok(record.sourceIds.length > 0);
       for (const sourceId of record.sourceIds) assert.ok(sourceIds.has(sourceId), sourceId);
-      assert.match(record.lastVerifiedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
+      assert.match(record.lastVerifiedAt, /^\d{4}-\d{2}-\d{2}$/);
     }
   }
 });

@@ -99,7 +99,7 @@ const intelligenceGameIds = new Set(data.games.map((game) => game.id));
 const intelligenceSourceIds = new Set();
 const intelligenceIssueStatuses = new Set(["active", "addressed", "resolved", "historical", "unconfirmed"]);
 const intelligenceReleaseStatuses = new Set(["available", "patch-notes-published", "historical", "unconfirmed"]);
-const validDate = (value) => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00Z"));
+const validDate = (value) => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + "T00:00:00Z"));
 const requireDate = (value, label, nullable = false) => {
   if (nullable && value === null) return;
   if (!validDate(value)) throw new Error(`Invalid intelligence date: ${label}`);
