@@ -164,6 +164,13 @@
       "url": "https://www.konami.com/efootball/en/",
       "type": "official",
       "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "roblox-mobile-requirements",
+      "title": "Roblox Mobile System Requirements",
+      "url": "https://en.help.roblox.com/hc/en-us/articles/203625474-Roblox-Mobile-System-Requirements",
+      "type": "official",
+      "lastVerified": "2026-12-18"
     }
   ],
   "games": [
@@ -365,7 +372,18 @@
             "roblox-errors"
           ]
         }
-      ]
+      ],
+      "platformRequirements": {
+        "Android": {
+          "minimumOs": "8.0",
+          "osLabel": "Android 8.0 or later",
+          "sourceId": "roblox-mobile-requirements",
+          "additionalRequirements": [
+            "The Android device must support OpenGL ES 3.0"
+          ],
+          "limitation": "This check compares only the supplied Android version. It does not verify OpenGL ES support, the exact device model or game performance."
+        }
+      }
     }
   ]
 }
