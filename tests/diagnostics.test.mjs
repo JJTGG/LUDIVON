@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { assessOsRequirement } from "../src/lib/os-version.ts";
 
 const data = JSON.parse(await readFile(new URL("../src/data/diagnostics.json", import.meta.url), "utf8"));
 const followups = JSON.parse(await readFile(new URL("../src/data/diagnostic-followups.json", import.meta.url), "utf8"));
@@ -96,6 +97,44 @@ test("troubleshooter collects device, OS, game-version and symptom context", () 
   assert.match(troubleshooter, /Device-specific compatibility is not currently assessed/);
   assert.match(troubleshooter, /id="platform-select"/);
   assert.match(troubleshooter, /platformResults\?\.\[selectedPlatform\]/);
+});
+
+test("eFootball mobile minimum OS requirements are official and platform-specific", () => {
+  const game = data.games.find((item) => item.id === "efootball");
+  assert.equal(game.platformRequirements.Android.minimumOs, "7.0");
+  assert.equal(game.platformRequirements.iOS.minimumOs, "15.0");
+  for (const requirement of Object.values(game.platformRequirements)) {
+    assert.ok(requirement.osLabel);
+    assert.ok(requirement.additionalRequirements.length > 0);
+    assert.ok(requirement.limitation);
+    assert.ok(data.sources.some((source) => source.id === requirement.sourceId));
+  }
+  assert.equal(game.platformRequirements.Android.sourceId, "efootball-minimum-requirements");
+  assert.equal(game.platformRequirements.iOS.sourceId, "efootball-minimum-requirements");
+});
+
+test("OS requirement comparison handles below, equal and above minimum versions", () => {
+  assert.equal(assessOsRequirement("Android 6.0", "Android", "7.0").status, "below-minimum");
+  assert.equal(assessOsRequirement("Android 7.0", "Android", "7.0").status, "meets-minimum");
+  assert.equal(assessOsRequirement("Android 14.0.1", "Android", "7.0").status, "meets-minimum");
+  assert.equal(assessOsRequirement("iPadOS 15.0", "iOS", "15.0").status, "meets-minimum");
+  assert.equal(assessOsRequirement("iOS 17.2", "iOS", "15.0").status, "meets-minimum");
+});
+
+test("OS requirement comparison refuses missing, malformed and mismatched values", () => {
+  assert.equal(assessOsRequirement("", "Android", "7.0").status, "not-provided");
+  assert.equal(assessOsRequirement("Android 14 beta", "Android", "7.0").status, "unreadable");
+  assert.equal(assessOsRequirement("Android 14", "iOS", "15.0").status, "platform-mismatch");
+  assert.equal(assessOsRequirement("iOS 17.2", "Android", "7.0").status, "platform-mismatch");
+});
+
+test("troubleshooter displays OS requirement results and includes their source in handoff", () => {
+  assert.match(troubleshooter, /assessOsRequirement/);
+  assert.match(troubleshooter, /Published minimum OS check/);
+  assert.match(troubleshooter, /requirementCheck\.sourceId/);
+  assert.match(troubleshooter, /does not establish full device compatibility or smooth performance/);
+  assert.match(troubleshooter, /PUBLISHED OS REQUIREMENT CHECK/);
+  assert.match(troubleshooter, /device, processor, memory, game build or expected performance/);
 });
 
 test("troubleshooter renders optional follow-ups and skip path", () => {
