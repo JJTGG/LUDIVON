@@ -157,6 +157,13 @@
       "title": "Konami eFootball Mobile Account Inquiries",
       "url": "https://www.konami.com/efootball/mobile_support/en/transfer/input",
       "type": "official"
+    },
+    {
+      "id": "efootball-minimum-requirements",
+      "title": "KONAMI eFootball: mobile platform minimum requirements",
+      "url": "https://www.konami.com/efootball/en/",
+      "type": "official",
+      "lastVerified": "2026-12-18"
     }
   ],
   "games": [
@@ -257,7 +264,29 @@
             "efootball-support"
           ]
         }
-      ]
+      ],
+      "platformRequirements": {
+        "Android": {
+          "minimumOs": "7.0",
+          "osLabel": "Android 7.0 or later",
+          "sourceId": "efootball-minimum-requirements",
+          "additionalRequirements": [
+            "At least 2 GB RAM",
+            "64-bit Arm-based quad-core CPU at 1.5 GHz or above"
+          ],
+          "limitation": "Meeting the minimum requirements does not guarantee smooth gameplay."
+        },
+        "iOS": {
+          "minimumOs": "15.0",
+          "osLabel": "iOS 15 / iPadOS 15 or later",
+          "sourceId": "efootball-minimum-requirements",
+          "additionalRequirements": [
+            "iPhone 6s or later",
+            "iPad Pro (9.7-inch) or later, iPad Air 2 or later, iPad mini 4 or later, or iPod touch (7th generation)"
+          ],
+          "limitation": "Meeting the minimum requirements does not guarantee smooth gameplay."
+        }
+      }
     },
     {
       "id": "roblox",
