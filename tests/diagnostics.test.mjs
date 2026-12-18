@@ -21,6 +21,23 @@ test("game identifiers are unique and every game has choices", () => {
   }
 });
 
+test("every initial recommendation has an explicit reasoning basis", () => {
+  const allowed = new Set([
+    "official-guidance",
+    "technical-reference",
+    "controlled-comparison",
+    "pattern-based-triage"
+  ]);
+  for (const game of data.games) {
+    for (const option of game.options) {
+      assert.ok(allowed.has(option.evidenceBasis), `${game.id} / ${option.label}`);
+      for (const [platform, result] of Object.entries(option.platformResults ?? {})) {
+        assert.ok(allowed.has(result.evidenceBasis), `${game.id} / ${option.label} / ${platform}`);
+      }
+    }
+  }
+});
+
 test("all option source references resolve", () => {
   const sourceIds = new Set(data.sources.map((source) => source.id));
   for (const game of data.games) {
@@ -91,6 +108,7 @@ test("every follow-up maps to an existing game symptom", () => {
         assert.ok(choice.result.title);
         assert.ok(choice.result.body);
         assert.ok(choice.result.evidenceLabel);
+        assert.ok(new Set(["official-guidance", "technical-reference", "controlled-comparison", "pattern-based-triage"]).has(choice.result.evidenceBasis));
         assert.ok(choice.result.sources.length > 0);
         for (const sourceId of choice.result.sources) {
           assert.ok(data.sources.some((source) => source.id === sourceId), sourceId);
@@ -99,6 +117,7 @@ test("every follow-up maps to an existing game symptom", () => {
       for (const [platform, result] of Object.entries(choice.platformResults ?? {})) {
         assert.ok(platform);
         assert.ok(result.title && result.body && result.evidenceLabel);
+        assert.ok(new Set(["official-guidance", "technical-reference", "controlled-comparison", "pattern-based-triage"]).has(result.evidenceBasis));
         assert.ok(result.sources.length > 0);
         for (const sourceId of result.sources) {
           assert.ok(data.sources.some((source) => source.id === sourceId), sourceId);
@@ -238,6 +257,9 @@ test("troubleshooter renders the selected follow-up branch rather than only its 
   assert.match(troubleshooter, /resultBody\.textContent = guidance\.body/);
   assert.match(troubleshooter, /\.\.\.guidance\.sources/);
   assert.match(troubleshooter, /result-evidence/);
+  assert.match(troubleshooter, /formatEvidenceBasis/);
+  assert.match(troubleshooter, /guidance\.evidenceBasis/);
+  assert.match(troubleshooter, /Evidence basis:/);
 });
 
 test("eFootball performance guidance selects platform-appropriate thermal documentation", () => {
