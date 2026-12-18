@@ -242,7 +242,18 @@
             "android-thermal",
             "efootball-mobile-match-issues",
             "efootball-official-news"
-          ]
+          ],
+          "platformResults": {
+            "iOS": {
+              "title": "Compare performance under iOS thermal conditions",
+              "body": "Let the device cool naturally, then repeat the same menu or offline-match scenario under similar conditions. Apple documents that a serious thermal state reduces system performance and a critical state means the device needs to cool down. This describes iOS system behaviour; it is not an eFootball-specific test and does not prove heat caused the stutter. If the issue persists when the device is cool, do not assume a thermal cause.",
+              "evidenceLabel": "Official Apple thermal-state documentation + cautious symptom comparison",
+              "sources": [
+                "apple-thermal-state",
+                "apple-thermal-critical"
+              ]
+            }
+          }
         },
         {
           "label": "The app crashes, freezes or will not launch",
