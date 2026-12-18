@@ -12,7 +12,24 @@ The diagnostic content is explicitly marked draft. It is not a guaranteed diagno
 
 ## Evidence standards
 
-Each recommendation links to its supporting source. Distinguish official documentation from independently reproduced findings, repeated player reports and general diagnostic guidance. Do not promote anecdotal reports into representative statistics.
+Each diagnostic source has structured provenance metadata:
+
+- **Publisher:** the organisation responsible for the source.
+- **Authority:** game publisher, platform provider, or platform operator.
+- **Source kind:** such as minimum requirements, technical reference, troubleshooting guidance, service status, or account support.
+
+The troubleshooter displays this classification beside each source link. This describes what a source is; it does not automatically prove the full diagnostic conclusion.
+
+LUDIVON must keep separate evidence states:
+
+- **Official documentation:** what a publisher or platform explicitly documents.
+- **Technical reference:** general platform behaviour that may help explain a symptom, but does not prove the cause on a particular device.
+- **Reproduced result:** a result obtained through a recorded test with a stated device, OS, game version, settings, and method.
+- **Repeated report:** a recurring user-reported pattern with collection period, sample size, and limitations stated.
+- **Pattern-based triage:** a cautious next check selected from the reported symptom pattern, not a confirmed cause.
+- **General guidance:** a safe comparison or troubleshooting step that has not been established as a guaranteed fix.
+
+The current diagnostic catalogue is sourced from official documentation and technical references. It does not yet contain LUDIVON-reproduced benchmark results or a structured player-report dataset. Do not imply otherwise, or promote anecdotal reports into representative statistics.
 
 ## Safety and privacy
 
