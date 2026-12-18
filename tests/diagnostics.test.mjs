@@ -113,6 +113,17 @@ test("eFootball mobile minimum OS requirements are official and platform-specifi
   assert.equal(game.platformRequirements.iOS.sourceId, "efootball-minimum-requirements");
 });
 
+test("eFootball iOS fallback stays platform-correct when the follow-up is skipped", () => {
+  const game = data.games.find((item) => item.id === "efootball");
+  const option = game.options.find((item) => item.label === "Menus or matches stutter / frame rate drops");
+  assert.ok(option.platformResults?.iOS);
+  assert.ok(option.platformResults.iOS.sources.includes("apple-thermal-state"));
+  assert.ok(option.platformResults.iOS.sources.includes("apple-thermal-critical"));
+  assert.doesNotMatch(option.platformResults.iOS.body, /Android/);
+  assert.match(troubleshooter, /selectedOption\.platformResults\?\.\[selectedPlatform\]/);
+  assert.match(troubleshooter, /const guidance = selectedFollowupResult \?\?/);
+});
+
 test("OS requirement comparison handles below, equal and above minimum versions", () => {
   assert.equal(assessOsRequirement("Android 6.0", "Android", "7.0").status, "below-minimum");
   assert.equal(assessOsRequirement("Android 7.0", "Android", "7.0").status, "meets-minimum");
