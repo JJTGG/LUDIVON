@@ -11,7 +11,8 @@
           "evidenceLabel": "Official Garena Game Lag guidance",
           "sources": [
             "freefire-game-lag"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -23,7 +24,8 @@
           "evidenceLabel": "Android thermal-performance guidance + cautious symptom comparison",
           "sources": [
             "android-thermal"
-          ]
+          ],
+          "evidenceBasis": "controlled-comparison"
         }
       },
       {
@@ -35,7 +37,8 @@
           "evidenceLabel": "Official Garena Game Lag guidance",
           "sources": [
             "freefire-game-lag"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -52,7 +55,8 @@
           "evidenceLabel": "Android thermal guidance + safe controlled comparison",
           "sources": [
             "android-thermal"
-          ]
+          ],
+          "evidenceBasis": "controlled-comparison"
         }
       },
       {
@@ -64,7 +68,8 @@
           "evidenceLabel": "Android thermal-performance guidance",
           "sources": [
             "android-thermal"
-          ]
+          ],
+          "evidenceBasis": "technical-reference"
         }
       },
       {
@@ -76,7 +81,8 @@
           "evidenceLabel": "Android thermal guidance + device-safety triage",
           "sources": [
             "android-thermal"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       }
     ]
@@ -93,7 +99,8 @@
           "evidenceLabel": "Official Garena Connection Issues guidance",
           "sources": [
             "freefire-connection"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -106,7 +113,8 @@
           "sources": [
             "freefire-connection",
             "freefire-game-lag"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -118,7 +126,8 @@
           "evidenceLabel": "Official Garena connection guidance + network-scope triage",
           "sources": [
             "freefire-connection"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       }
     ]
@@ -135,7 +144,8 @@
           "evidenceLabel": "Official Konami eFootball FAQ + controlled network comparison",
           "sources": [
             "efootball-faq"
-          ]
+          ],
+          "evidenceBasis": "controlled-comparison"
         }
       },
       {
@@ -149,7 +159,8 @@
             "efootball-official-news",
             "efootball-support",
             "efootball-faq"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -161,7 +172,8 @@
           "evidenceLabel": "Official Konami eFootball FAQ",
           "sources": [
             "efootball-faq"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -179,7 +191,8 @@
           "sources": [
             "efootball-crash-notice",
             "efootball-official-news"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -192,7 +205,8 @@
           "sources": [
             "efootball-official-news",
             "efootball-link-data"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -205,7 +219,8 @@
           "sources": [
             "efootball-link-data",
             "efootball-support"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       }
     ]
@@ -224,7 +239,8 @@
             "roblox-266",
             "roblox-279",
             "roblox-connection"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       },
       {
@@ -238,7 +254,8 @@
             "roblox-266",
             "roblox-279",
             "roblox-status"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -252,7 +269,8 @@
             "roblox-266",
             "roblox-279",
             "roblox-status"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -269,7 +287,8 @@
           "evidenceLabel": "Official Roblox connection guidance + pattern-based triage",
           "sources": [
             "roblox-connection"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       },
       {
@@ -282,7 +301,8 @@
           "sources": [
             "roblox-status",
             "roblox-connection"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -295,7 +315,8 @@
           "sources": [
             "roblox-errors",
             "roblox-status"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -312,7 +333,8 @@
           "evidenceLabel": "Directly stated in official Roblox guidance",
           "sources": [
             "roblox-267"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -325,7 +347,8 @@
           "sources": [
             "roblox-267",
             "roblox-errors"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       }
     ]
@@ -343,7 +366,8 @@
           "sources": [
             "roblox-524",
             "roblox-private-servers"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -355,7 +379,8 @@
           "evidenceLabel": "Official Roblox Error 524 guidance",
           "sources": [
             "roblox-524"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -368,7 +393,8 @@
           "sources": [
             "roblox-524",
             "roblox-status"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -385,7 +411,8 @@
           "evidenceLabel": "Official Roblox version-error guidance",
           "sources": [
             "roblox-280"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -398,7 +425,8 @@
           "sources": [
             "roblox-280",
             "roblox-errors"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       },
       {
@@ -411,7 +439,8 @@
           "sources": [
             "roblox-280",
             "roblox-errors"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -428,7 +457,8 @@
           "evidenceLabel": "Official Roblox Error 268 guidance + cautious app-conflict triage",
           "sources": [
             "roblox-268"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       },
       {
@@ -440,7 +470,8 @@
           "evidenceLabel": "Official Roblox Android troubleshooting guidance",
           "sources": [
             "roblox-268"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -452,7 +483,8 @@
           "evidenceLabel": "Official Error 268 guidance + pattern-based triage",
           "sources": [
             "roblox-268"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       }
     ]
@@ -469,7 +501,8 @@
           "evidenceLabel": "Official Roblox Error 277 guidance + pattern-based triage",
           "sources": [
             "roblox-277"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       },
       {
@@ -481,7 +514,8 @@
           "evidenceLabel": "Official Roblox Error 277 troubleshooting guidance",
           "sources": [
             "roblox-277"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -493,7 +527,8 @@
           "evidenceLabel": "Official Roblox Error 277 guidance + cautious symptom triage",
           "sources": [
             "roblox-277"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       }
     ]
@@ -510,7 +545,8 @@
           "evidenceLabel": "Official Garena Game Crashes guidance",
           "sources": [
             "freefire-crashes"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -522,7 +558,8 @@
           "evidenceLabel": "Official Garena Game Client Crash Issue guidance",
           "sources": [
             "freefire-client-crash"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -535,7 +572,8 @@
           "sources": [
             "freefire-crashes",
             "freefire-client-crash"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -552,7 +590,8 @@
           "evidenceLabel": "Official Konami mobile Match Related Issues notice",
           "sources": [
             "efootball-mobile-match-issues"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -566,7 +605,8 @@
             "efootball-mobile-match-issues",
             "efootball-official-news",
             "efootball-support"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -580,7 +620,8 @@
             "efootball-official-news",
             "efootball-mobile-match-issues",
             "efootball-support"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       }
     ]
@@ -597,7 +638,8 @@
           "evidenceLabel": "Android game-performance guidance + controlled comparison",
           "sources": [
             "android-thermal"
-          ]
+          ],
+          "evidenceBasis": "controlled-comparison"
         },
         "platformResults": {
           "iOS": {
@@ -607,7 +649,8 @@
             "sources": [
               "apple-thermal-state",
               "apple-thermal-critical"
-            ]
+            ],
+            "evidenceBasis": "controlled-comparison"
           }
         }
       },
@@ -620,7 +663,8 @@
           "evidenceLabel": "Official Konami eFootball FAQ",
           "sources": [
             "efootball-faq"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -632,7 +676,8 @@
           "evidenceLabel": "Official Konami mobile Match Related Issues notice",
           "sources": [
             "efootball-mobile-match-issues"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
@@ -650,7 +695,8 @@
           "sources": [
             "efootball-faq",
             "efootball-link-data"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -662,7 +708,8 @@
           "evidenceLabel": "Official Konami eFootball FAQ",
           "sources": [
             "efootball-faq"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       },
       {
@@ -676,7 +723,8 @@
             "efootball-account-inquiry",
             "efootball-support",
             "efootball-faq"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       }
     ]
