@@ -38,7 +38,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 
       <section id="context-panel" class="context-panel" hidden aria-labelledby="context-heading">
         <h3 id="context-heading">Add details for a support handoff</h3>
-        <p class="context-intro">For games available on more than one mobile platform, your platform selection can choose a platform-specific supporting reference where one exists. Device model, operating-system version and game version are not yet used to verify compatibility or identify a cause; they are included in your support handoff only. Enter only what you know.</p>
+        <p class="context-intro">Where LUDIVON has a verified platform requirement, your operating-system version is checked only against the published minimum. That is not a full compatibility or performance test. Device model and game version are included in your local support handoff; they are not used to identify the cause. Enter only what you know.</p>
         <div class="context-grid">
           <div id="platform-field" class="full-field" hidden>
             <label for="platform-select">Game platform <span>(required for this game)</span></label>
@@ -73,6 +73,12 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
         <h3 id="result-title"></h3>
         <p id="result-body"></p>
         <p id="result-evidence" class="context-note"></p>
+        <section id="os-requirement-panel" class="os-requirement-panel" hidden aria-labelledby="os-requirement-heading">
+          <h4 id="os-requirement-heading">Published minimum OS check</h4>
+          <p id="os-requirement-summary" class="os-requirement-summary"></p>
+          <p id="os-requirement-detail" class="context-note"></p>
+          <ul id="os-requirement-additional"></ul>
+        </section>
         <p id="followup-result" class="followup-result" hidden></p>
         <h4>Evidence and official guidance</h4>
         <ul id="result-sources"></ul>
@@ -91,7 +97,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
             </div>
           </div>
         </section>
-        <p class="context-note">Your entries stay in this page and are not submitted to LUDIVON. Device-specific compatibility is not currently assessed.</p>
+        <p class="context-note">Your entries stay in this page and are not submitted to LUDIVON. The published OS check covers only the stated minimum version; it does not verify your exact device, processor, memory, game build or expected performance.</p>
         <button id="reset" type="button" class="secondary">Choose another symptom</button>
       </section>
     </div>
@@ -102,8 +108,11 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 <script type="application/json" id="diagnostic-data" set:html={dataJson}></script>
 <script type="application/json" id="diagnostic-followups" set:html={followupsJson}></script>
 <script>
+  import { assessOsRequirement } from "../../lib/os-version";
+
   type Option = { label: string; title: string; body: string; sources: string[] };
-  type Game = { id: string; name: string; platform?: string; question: string; options: Option[] };
+  type PlatformRequirement = { minimumOs: string; osLabel: string; sourceId: string; additionalRequirements: string[]; limitation: string };
+  type Game = { id: string; name: string; platform?: string; platformRequirements?: Record<string, PlatformRequirement>; question: string; options: Option[] };
   type Source = { id: string; title: string; url: string };
   type DiagnosticResult = { title: string; body: string; sources: string[]; evidenceLabel: string };
   type FollowupChoice = { label: string; note: string; result?: DiagnosticResult; platformResults?: Record<string, DiagnosticResult> };
@@ -138,6 +147,10 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   const resultTitle = document.querySelector<HTMLHeadingElement>("#result-title")!;
   const resultBody = document.querySelector<HTMLParagraphElement>("#result-body")!;
   const resultEvidence = document.querySelector<HTMLParagraphElement>("#result-evidence")!;
+  const osRequirementPanel = document.querySelector<HTMLElement>("#os-requirement-panel")!;
+  const osRequirementSummary = document.querySelector<HTMLParagraphElement>("#os-requirement-summary")!;
+  const osRequirementDetail = document.querySelector<HTMLParagraphElement>("#os-requirement-detail")!;
+  const osRequirementAdditional = document.querySelector<HTMLUListElement>("#os-requirement-additional")!;
   const followupResult = document.querySelector<HTMLParagraphElement>("#followup-result")!;
   const resultSources = document.querySelector<HTMLUListElement>("#result-sources")!;
   const resultContext = document.querySelector<HTMLUListElement>("#result-context")!;
@@ -240,6 +253,48 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     resultContext.append(item);
   }
 
+  function getOsRequirementCheck(game: Game, platform: string) {
+    const requirement = game.platformRequirements?.[platform];
+    if (!requirement || (platform !== "Android" && platform !== "iOS")) return undefined;
+
+    const assessment = assessOsRequirement(
+      osVersion.value,
+      platform,
+      requirement.minimumOs
+    );
+
+    const messages = {
+      "not-provided": {
+        label: "Not assessed — no OS version supplied",
+        detail: "Add the operating-system version to compare it with the publisher's stated minimum."
+      },
+      unreadable: {
+        label: "Unable to assess the supplied version",
+        detail: "Enter a version such as Android 14, iOS 17.2 or iPadOS 17.2. LUDIVON will not guess from an unclear value."
+      },
+      "platform-mismatch": {
+        label: "Platform and version label do not match",
+        detail: "The version label you entered appears to belong to a different operating system than the platform selected above. Check both values."
+      },
+      "below-minimum": {
+        label: "Below the published minimum OS version",
+        detail: `The supplied version (${assessment.suppliedVersion}) is below the published minimum (${requirement.osLabel}). This identifies a requirements mismatch, not the cause of the reported symptom.`
+      },
+      "meets-minimum": {
+        label: "Meets the published minimum OS version",
+        detail: `The supplied version (${assessment.suppliedVersion}) meets or exceeds the published minimum (${requirement.osLabel}). This checks only the operating-system floor; it does not establish full device compatibility or smooth performance.`
+      }
+    } as const;
+
+    return {
+      sourceId: requirement.sourceId,
+      status: assessment.status,
+      ...messages[assessment.status],
+      additionalRequirements: requirement.additionalRequirements,
+      limitation: requirement.limitation
+    };
+  }
+
   function showResult() {
     if (!selectedOption) return;
     const game = data.games.find((item) => item.id === select.value);
@@ -255,15 +310,31 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     handoffSummary.value = "";
     handoffStatus.textContent = "";
     const guidance = selectedFollowupResult;
+    const requirementCheck = game ? getOsRequirementCheck(game, selectedPlatform) : undefined;
     resultTitle.textContent = guidance?.title ?? selectedOption.title;
     resultBody.textContent = guidance?.body ?? selectedOption.body;
     resultEvidence.textContent = guidance?.evidenceLabel ?? "General guidance — not a confirmed diagnosis.";
     followupResult.textContent = selectedFollowupNote;
     followupResult.hidden = !selectedFollowupNote;
+    osRequirementPanel.hidden = !requirementCheck;
+    osRequirementAdditional.replaceChildren();
+    if (requirementCheck) {
+      osRequirementSummary.textContent = requirementCheck.label;
+      osRequirementDetail.textContent = requirementCheck.detail + " " + requirementCheck.limitation;
+      requirementCheck.additionalRequirements.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        osRequirementAdditional.append(li);
+      });
+    }
     resultSources.replaceChildren();
     resultContext.replaceChildren();
 
-    (guidance?.sources ?? selectedOption.sources).forEach((id) => {
+    const displayedSourceIds = [...new Set([
+      ...(guidance?.sources ?? selectedOption.sources),
+      ...(requirementCheck ? [requirementCheck.sourceId] : [])
+    ])];
+    displayedSourceIds.forEach((id) => {
       const source = data.sources.find((item) => item.id === id);
       if (!source) return;
       const li = document.createElement("li");
@@ -302,7 +373,11 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     if (!game || !selectedOption) return "";
     const selectedPlatform = game.platform?.includes("/") ? platformSelect.value : game.platform ?? "Not specified";
     const guidance = selectedFollowupResult;
-    const sourceIds = guidance?.sources ?? selectedOption.sources;
+    const requirementCheck = getOsRequirementCheck(game, selectedPlatform);
+    const sourceIds = [...new Set([
+      ...(guidance?.sources ?? selectedOption.sources),
+      ...(requirementCheck ? [requirementCheck.sourceId] : [])
+    ])];
     const sourceLines = sourceIds.map((id) => {
       const source = data.sources.find((item) => item.id === id);
       return source ? "- " + source.title + ": " + source.url : "";
@@ -326,6 +401,8 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       "Suggested next check: " + (guidance?.title ?? selectedOption.title),
       guidance?.body ?? selectedOption.body,
       "Evidence assessment: " + (guidance?.evidenceLabel ?? "General guidance — not a confirmed diagnosis."),
+      "",
+      requirementCheck ? "PUBLISHED OS REQUIREMENT CHECK: " + requirementCheck.label + ". " + requirementCheck.detail + " " + requirementCheck.limitation : "",
       "",
       "USER-PROVIDED CONTEXT",
       ...fields.filter(([, value]) => value).map(([label, value]) => label + ": " + value),
@@ -413,6 +490,11 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   .result { margin-top: 28px; padding: 22px; background: #F0F4F5; border-radius: 4px; }
   .result h3 { margin: 0 0 10px; font-size: 1.35rem; }
   .result h4 { margin: 22px 0 8px; }
+  .os-requirement-panel { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--color-border); border-radius: 4px; background: #F8FAFB; }
+  .os-requirement-panel h4 { margin: 0 0 8px; }
+  .os-requirement-summary { margin: 0 0 7px; font-weight: 750; }
+  .os-requirement-detail { margin-bottom: 8px; }
+  .os-requirement-panel ul { margin-bottom: 0; }
   .result p { line-height: 1.7; }
   .result li { margin: 9px 0; overflow-wrap: anywhere; }
   .result a { color: var(--color-teal); }
