@@ -218,7 +218,7 @@ test("troubleshooter does not transmit user-entered context", () => {
 });
 
 test("troubleshooter uses optional device details in a local support handoff, not diagnosis claims", () => {
-  assert.match(troubleshooter, /Device model, operating-system version and game version are not yet used/);
+  assert.match(troubleshooter, /Where LUDIVON has a verified platform requirement, your operating-system version is checked only against the published minimum/);
   assert.match(troubleshooter, /function buildSupportSummary\(\)/);
   assert.match(troubleshooter, /Device model/);
   assert.match(troubleshooter, /Operating system/);
