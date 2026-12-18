@@ -38,4 +38,4 @@ for (const [key, followup] of Object.entries(followups)) {
   }
 }
 
-console.log(`Validated ${data.games.length} draft game flows and ${data.sources.length} evidence sources and ${Object.keys(followups).length} follow-up trees.`);
+console.log(`Validated ${data.games.length} draft game flows, ${data.sources.length} evidence sources and ${Object.keys(followups).length} follow-up trees.`);
