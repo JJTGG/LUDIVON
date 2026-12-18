@@ -76,6 +76,14 @@ test("every follow-up maps to an existing game symptom", () => {
           assert.ok(data.sources.some((source) => source.id === sourceId), sourceId);
         }
       }
+      for (const [platform, result] of Object.entries(choice.platformResults ?? {})) {
+        assert.ok(platform);
+        assert.ok(result.title && result.body && result.evidenceLabel);
+        assert.ok(result.sources.length > 0);
+        for (const sourceId of result.sources) {
+          assert.ok(data.sources.some((source) => source.id === sourceId), sourceId);
+        }
+      }
     }
   }
 });
@@ -86,6 +94,8 @@ test("troubleshooter collects device, OS, game-version and symptom context", () 
   }
   assert.match(troubleshooter, /Your entries stay in this page and are not submitted to LUDIVON/);
   assert.match(troubleshooter, /Device-specific compatibility is not currently assessed/);
+  assert.match(troubleshooter, /id="platform-select"/);
+  assert.match(troubleshooter, /platformResults\?\.\[selectedPlatform\]/);
 });
 
 test("troubleshooter renders optional follow-ups and skip path", () => {
@@ -149,12 +159,26 @@ test("troubleshooter renders the selected follow-up branch rather than only its 
   assert.match(troubleshooter, /result-evidence/);
 });
 
+test("eFootball performance guidance selects platform-appropriate thermal documentation", () => {
+  const source = data.sources.find((item) => item.id === "apple-thermal-state");
+  assert.ok(source);
+  assert.equal(new URL(source.url).protocol, "https:");
+  const followup = followups["efootball|Menus or matches stutter / frame rate drops"];
+  assert.ok(followup);
+  const branch = followup.choices[0];
+  assert.ok(branch.result.sources.includes("android-thermal"));
+  assert.ok(branch.platformResults?.iOS);
+  assert.ok(branch.platformResults.iOS.sources.includes("apple-thermal-state"));
+  assert.doesNotMatch(branch.platformResults.iOS.body, /Android/);
+  assert.match(troubleshooter, /Select whether you play on Android or iOS/);
+});
+
 test("troubleshooter does not transmit user-entered context", () => {
   assert.doesNotMatch(troubleshooter, /<form\b|fetch\s*\(|XMLHttpRequest|sendBeacon/);
 });
 
 test("troubleshooter uses optional device details in a local support handoff, not diagnosis claims", () => {
-  assert.match(troubleshooter, /These details do not change the diagnostic recommendation/);
+  assert.match(troubleshooter, /Device model, operating-system version and game version are not yet used/);
   assert.match(troubleshooter, /function buildSupportSummary\(\)/);
   assert.match(troubleshooter, /Device model/);
   assert.match(troubleshooter, /Operating system/);
