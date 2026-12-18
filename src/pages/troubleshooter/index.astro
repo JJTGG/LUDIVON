@@ -110,7 +110,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 <script>
   import { assessOsRequirement } from "../../lib/os-version";
 
-  type Option = { label: string; title: string; body: string; sources: string[] };
+  type Option = { label: string; title: string; body: string; sources: string[]; evidenceLabel?: string; platformResults?: Record<string, DiagnosticResult> };
   type PlatformRequirement = { minimumOs: string; osLabel: string; sourceId: string; additionalRequirements: string[]; limitation: string };
   type Game = { id: string; name: string; platform?: string; platformRequirements?: Record<string, PlatformRequirement>; question: string; options: Option[] };
   type Source = { id: string; title: string; url: string };
@@ -309,11 +309,11 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     handoffOutput.hidden = true;
     handoffSummary.value = "";
     handoffStatus.textContent = "";
-    const guidance = selectedFollowupResult;
+    const guidance = selectedFollowupResult ?? selectedOption.platformResults?.[selectedPlatform] ?? selectedOption;
     const requirementCheck = game ? getOsRequirementCheck(game, selectedPlatform) : undefined;
-    resultTitle.textContent = guidance?.title ?? selectedOption.title;
-    resultBody.textContent = guidance?.body ?? selectedOption.body;
-    resultEvidence.textContent = guidance?.evidenceLabel ?? "General guidance — not a confirmed diagnosis.";
+    resultTitle.textContent = guidance.title;
+    resultBody.textContent = guidance.body;
+    resultEvidence.textContent = guidance.evidenceLabel ?? "General guidance — not a confirmed diagnosis.";
     followupResult.textContent = selectedFollowupNote;
     followupResult.hidden = !selectedFollowupNote;
     osRequirementPanel.hidden = !requirementCheck;
@@ -331,7 +331,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     resultContext.replaceChildren();
 
     const displayedSourceIds = [...new Set([
-      ...(guidance?.sources ?? selectedOption.sources),
+      ...guidance.sources,
       ...(requirementCheck ? [requirementCheck.sourceId] : [])
     ])];
     displayedSourceIds.forEach((id) => {
@@ -372,10 +372,10 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     const game = data.games.find((item) => item.id === select.value);
     if (!game || !selectedOption) return "";
     const selectedPlatform = game.platform?.includes("/") ? platformSelect.value : game.platform ?? "Not specified";
-    const guidance = selectedFollowupResult;
+    const guidance = selectedFollowupResult ?? selectedOption.platformResults?.[selectedPlatform] ?? selectedOption;
     const requirementCheck = getOsRequirementCheck(game, selectedPlatform);
     const sourceIds = [...new Set([
-      ...(guidance?.sources ?? selectedOption.sources),
+      ...guidance.sources,
       ...(requirementCheck ? [requirementCheck.sourceId] : [])
     ])];
     const sourceLines = sourceIds.map((id) => {
@@ -398,9 +398,9 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       selectedFollowupLabel ? "Selected answer: " + selectedFollowupLabel : "Follow-up: skipped or unavailable",
       selectedFollowupNote ? "Follow-up observation: " + selectedFollowupNote : "",
       "",
-      "Suggested next check: " + (guidance?.title ?? selectedOption.title),
-      guidance?.body ?? selectedOption.body,
-      "Evidence assessment: " + (guidance?.evidenceLabel ?? "General guidance — not a confirmed diagnosis."),
+      "Suggested next check: " + guidance.title,
+      guidance.body,
+      "Evidence assessment: " + (guidance.evidenceLabel ?? "General guidance — not a confirmed diagnosis."),
       "",
       requirementCheck ? "PUBLISHED OS REQUIREMENT CHECK: " + requirementCheck.label + ". " + requirementCheck.detail + " " + requirementCheck.limitation : "",
       "",
