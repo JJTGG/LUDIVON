@@ -598,6 +598,16 @@
           "sources": [
             "android-thermal"
           ]
+        },
+        "platformResults": {
+          "iOS": {
+            "title": "Compare performance with thermal load in mind",
+            "body": "Apple's developer documentation explains that elevated thermal states can reduce system performance, and that a critical state means the device needs to cool down. This does not confirm that heat caused your game stutter. Let the device cool naturally, then repeat the same short menu or offline-match scenario under similar conditions. If the problem persists when the device is cool, do not assume a thermal cause.",
+            "evidenceLabel": "Apple platform documentation + cautious symptom comparison",
+            "sources": [
+              "apple-thermal-state"
+            ]
+          }
         }
       },
       {
