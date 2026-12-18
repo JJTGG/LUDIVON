@@ -246,6 +246,35 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     });
   }
 
+  function formatEvidenceAuthority(value: string) {
+    const labels: Record<string, string> = {
+      "game-publisher": "Game publisher",
+      "platform-provider": "Platform provider",
+      "platform-operator": "Platform operator"
+    };
+    return labels[value] ?? "Source authority not classified";
+  }
+
+  function formatEvidenceKind(value: string) {
+    const labels: Record<string, string> = {
+      "technical-reference": "Technical reference",
+      "minimum-requirements": "Minimum requirements",
+      "support-portal": "Support portal",
+      "error-reference": "Official error guidance",
+      "access-guidance": "Access guidance",
+      "version-guidance": "Version guidance",
+      "service-status": "Service status",
+      "troubleshooting-guidance": "Troubleshooting guidance",
+      "error-code-reference": "Error-code reference",
+      faq: "Official FAQ",
+      "official-notice": "Official notice",
+      "account-recovery": "Account recovery",
+      "official-news-feed": "Official news feed",
+      "account-support": "Account support"
+    };
+    return labels[value] ?? "Evidence type not classified";
+  }
+
   function appendContext(label: string, value: string) {
     const item = document.createElement("li");
     const strong = document.createElement("strong");
@@ -344,7 +373,12 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = source.title;
-      li.append(link);
+
+      const metadata = document.createElement("small");
+      metadata.className = "evidence-source-meta";
+      metadata.textContent = `${source.publisher} · ${formatEvidenceAuthority(source.authority)} · ${formatEvidenceKind(source.kind)}`;
+
+      li.append(link, metadata);
       resultSources.append(li);
     });
 
@@ -499,6 +533,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   .result p { line-height: 1.7; }
   .result li { margin: 9px 0; overflow-wrap: anywhere; }
   .result a { color: var(--color-teal); }
+  .evidence-source-meta { display: block; margin-top: 3px; color: var(--color-muted); font-size: .78rem; line-height: 1.45; }
   .followup-result { margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--color-border); }
   .context-note { color: var(--color-muted); font-size: .88rem; }
   .secondary { margin-top: 12px; background: transparent; }
