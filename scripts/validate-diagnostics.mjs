@@ -5,8 +5,29 @@ const sourceIds = new Set(data.sources.map((source) => source.id));
 const followups = JSON.parse(await readFile(new URL("../src/data/diagnostic-followups.json", import.meta.url), "utf8"));
 if (data.status !== "draft") throw new Error("Diagnostic content must remain draft until editorial approval.");
 if (data.games.length < 3) throw new Error("Expected at least three game flows.");
+const allowedAuthorities = new Set(["game-publisher", "platform-provider", "platform-operator"]);
+const allowedSourceKinds = new Set([
+  "technical-reference",
+  "minimum-requirements",
+  "support-portal",
+  "error-reference",
+  "access-guidance",
+  "version-guidance",
+  "service-status",
+  "troubleshooting-guidance",
+  "error-code-reference",
+  "faq",
+  "official-notice",
+  "account-recovery",
+  "official-news-feed",
+  "account-support"
+]);
+
 for (const source of data.sources) {
   if (!source.id || new URL(source.url).protocol !== "https:") throw new Error("Invalid evidence source.");
+  if (!source.publisher || !allowedAuthorities.has(source.authority) || !allowedSourceKinds.has(source.kind)) {
+    throw new Error(`Incomplete or unsupported evidence classification: ${source.id}`);
+  }
 }
 for (const game of data.games) {
   if (!game.id || !game.options.length) throw new Error(`Invalid game flow: ${game.id}`);
