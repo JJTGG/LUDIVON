@@ -3,6 +3,12 @@
   "notice": "Research preview. These paths are starting points, not guaranteed diagnoses. Check the linked official guidance and preserve your account and device data.",
   "sources": [
     {
+      "id": "apple-thermal-state",
+      "title": "Apple developer documentation: thermal state and device performance",
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/serious",
+      "type": "official"
+    },
+    {
       "id": "android-thermal",
       "title": "Android game performance and thermal behaviour",
       "url": "https://developer.android.com/games/optimize/vitals/slow-session",
