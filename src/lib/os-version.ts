@@ -13,7 +13,7 @@ export interface OsRequirementAssessment {
 }
 
 function parseVersion(value: string): { prefix: string | null; parts: number[] } | null {
-  const match = value.trim().match(/^(?:(android|ios|ipados)\\s*)?v?(\\d+(?:\\.\\d+){0,2})$/i);
+  const match = value.trim().match(/^(?:(android|ios|ipados)\s*)?v?(\d+(?:\.\d+){0,2})$/i);
   if (!match) return null;
 
   return {
