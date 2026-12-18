@@ -271,7 +271,8 @@
           "sources": [
             "freefire-game-lag",
             "android-thermal"
-          ]
+          ],
+          "evidenceBasis": "controlled-comparison"
         },
         {
           "label": "The phone gets hot and performance drops",
@@ -280,7 +281,8 @@
           "sources": [
             "android-thermal",
             "freefire-game-lag"
-          ]
+          ],
+          "evidenceBasis": "technical-reference"
         },
         {
           "label": "High ping, lag or disconnections",
@@ -289,7 +291,8 @@
           "sources": [
             "freefire-connection",
             "freefire-game-lag"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         },
         {
           "label": "The game crashes, freezes or will not launch",
@@ -298,7 +301,8 @@
           "sources": [
             "freefire-crashes",
             "freefire-client-crash"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       ]
     },
@@ -315,7 +319,8 @@
           "sources": [
             "efootball-faq",
             "efootball-official-news"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         },
         {
           "label": "Matches will not start or processing errors occur",
@@ -323,7 +328,8 @@
           "body": "Konami's mobile notice for match-start failures and in-match processing errors recommends reviewing Player Graphics, Stadium Graphics and Frame Rate under Extras > Game Settings > Graphics. Compare one setting at a time. The Lowest (Prioritize Playability) graphics option removes in-match commentary and spectators; this is a trade-off, not a guaranteed fix.",
           "sources": [
             "efootball-mobile-match-issues"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         },
         {
           "label": "Menus or matches stutter / frame rate drops",
@@ -342,9 +348,11 @@
               "sources": [
                 "apple-thermal-state",
                 "apple-thermal-critical"
-              ]
+              ],
+              "evidenceBasis": "controlled-comparison"
             }
-          }
+          },
+          "evidenceBasis": "controlled-comparison"
         },
         {
           "label": "The app crashes, freezes or will not launch",
@@ -354,7 +362,8 @@
             "efootball-crash-notice",
             "efootball-link-data",
             "efootball-official-news"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         },
         {
           "label": "I cannot log in or recover my game data",
@@ -364,7 +373,8 @@
             "efootball-faq",
             "efootball-link-data",
             "efootball-support"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         }
       ],
       "platformRequirements": {
@@ -404,7 +414,8 @@
             "roblox-266",
             "roblox-279",
             "roblox-status"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         },
         {
           "label": "Error 268",
@@ -412,7 +423,8 @@
           "body": "Roblox describes Error 268 as unexpected client behaviour that can involve the connection between the app and Roblox servers or conflicts with other applications. On Android, start with a device restart, force-close Roblox, verify date and time, and compare another network where practical. Do not disable security protections or assume the code proves cheating or an account ban.",
           "sources": [
             "roblox-268"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         },
         {
           "label": "Error 277",
@@ -420,7 +432,8 @@
           "body": "Roblox describes Error 277 as a lost connection between the client and game server. Restart the device, force-close Roblox, check date and time, and compare another network where practical. Record whether one or several experiences disconnect; the code alone does not identify whether the device, network path or game server caused it.",
           "sources": [
             "roblox-277"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         },
         {
           "label": "Error 267",
@@ -428,7 +441,8 @@
           "body": "Roblox describes Error 267 as a ban applied by an experience creator. Contact that experience's creator through its available channels. Do not treat this as a general internet failure.",
           "sources": [
             "roblox-267"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         },
         {
           "label": "Error 524",
@@ -436,7 +450,8 @@
           "body": "Check whether the experience or private server permits your account, whether an invitation is required, and whether the server is available. Do not assume the error proves your internet connection is faulty.",
           "sources": [
             "roblox-524"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         },
         {
           "label": "Error 280",
@@ -444,7 +459,8 @@
           "body": "Check for an update through the official app store. Avoid unofficial APKs. If the app is current and the error continues, follow Roblox's support guidance.",
           "sources": [
             "roblox-280"
-          ]
+          ],
+          "evidenceBasis": "official-guidance"
         },
         {
           "label": "No error code; loading fails",
@@ -454,7 +470,8 @@
             "roblox-status",
             "roblox-connection",
             "roblox-errors"
-          ]
+          ],
+          "evidenceBasis": "pattern-based-triage"
         }
       ],
       "platformRequirements": {
