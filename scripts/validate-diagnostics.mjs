@@ -14,6 +14,22 @@ for (const game of data.games) {
     if (!option.title || !option.body || !option.sources.length) throw new Error("Incomplete diagnostic option.");
     for (const id of option.sources) if (!sourceIds.has(id)) throw new Error(`Unknown source: ${id}`);
   }
+
+  for (const [platform, requirement] of Object.entries(game.platformRequirements ?? {})) {
+    const supportedPlatforms = (game.platform ?? "").split("/").map((value) => value.trim());
+    if (!supportedPlatforms.includes(platform)) {
+      throw new Error(`Requirement platform ${platform} is not listed for ${game.id}.`);
+    }
+    if (!/^\\d+(?:\\.\\d+){0,2}$/.test(requirement.minimumOs)) {
+      throw new Error(`Invalid minimum OS version for ${game.id} / ${platform}.`);
+    }
+    if (!requirement.osLabel || !requirement.limitation || !requirement.additionalRequirements?.length) {
+      throw new Error(`Incomplete platform requirement for ${game.id} / ${platform}.`);
+    }
+    if (!sourceIds.has(requirement.sourceId)) {
+      throw new Error(`Unknown platform requirement source: ${requirement.sourceId}`);
+    }
+  }
 }
 for (const [key, followup] of Object.entries(followups)) {
   if (!followup.question || !Array.isArray(followup.choices) || followup.choices.length < 2) {
