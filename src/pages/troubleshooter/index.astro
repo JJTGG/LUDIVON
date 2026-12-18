@@ -111,11 +111,12 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 <script>
   import { assessOsRequirement } from "../../lib/os-version";
 
-  type Option = { label: string; title: string; body: string; sources: string[]; evidenceLabel?: string; platformResults?: Record<string, DiagnosticResult> };
+  type EvidenceBasis = "official-guidance" | "technical-reference" | "controlled-comparison" | "pattern-based-triage" | "requirements-comparison";
+  type Option = { label: string; title: string; body: string; sources: string[]; evidenceBasis: EvidenceBasis; evidenceLabel?: string; platformResults?: Record<string, DiagnosticResult> };
   type PlatformRequirement = { minimumOs: string; osLabel: string; sourceId: string; additionalRequirements: string[]; limitation: string };
   type Game = { id: string; name: string; platform?: string; platformRequirements?: Record<string, PlatformRequirement>; question: string; options: Option[] };
   type Source = { id: string; title: string; url: string; publisher: string; authority: string; kind: string };
-  type DiagnosticResult = { title: string; body: string; sources: string[]; evidenceLabel: string };
+  type DiagnosticResult = { title: string; body: string; sources: string[]; evidenceLabel: string; evidenceBasis: EvidenceBasis };
   type FollowupChoice = { label: string; note: string; result?: DiagnosticResult; platformResults?: Record<string, DiagnosticResult> };
   type Followup = { question: string; choices: FollowupChoice[] };
   type DiagnosticData = { games: Game[]; sources: Source[] };
@@ -246,6 +247,17 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     });
   }
 
+  function formatEvidenceBasis(value: EvidenceBasis) {
+    const labels: Record<EvidenceBasis, string> = {
+      "official-guidance": "Official guidance",
+      "technical-reference": "Technical reference",
+      "controlled-comparison": "Controlled comparison",
+      "pattern-based-triage": "Pattern-based triage",
+      "requirements-comparison": "Published requirements comparison"
+    };
+    return labels[value];
+  }
+
   function formatEvidenceAuthority(value: string) {
     const labels: Record<string, string> = {
       "game-publisher": "Game publisher",
@@ -317,6 +329,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     } as const;
 
     return {
+      evidenceBasis: "requirements-comparison" as const,
       sourceId: requirement.sourceId,
       status: assessment.status,
       ...messages[assessment.status],
@@ -343,7 +356,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     const requirementCheck = game ? getOsRequirementCheck(game, selectedPlatform) : undefined;
     resultTitle.textContent = guidance.title;
     resultBody.textContent = guidance.body;
-    resultEvidence.textContent = guidance.evidenceLabel ?? "General guidance — not a confirmed diagnosis.";
+    resultEvidence.textContent = `Evidence basis: ${formatEvidenceBasis(guidance.evidenceBasis)}. ${guidance.evidenceLabel ?? "General guidance — not a confirmed diagnosis."}`;
     followupResult.textContent = selectedFollowupNote;
     followupResult.hidden = !selectedFollowupNote;
     osRequirementPanel.hidden = !requirementCheck;
@@ -435,6 +448,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       "",
       "Suggested next check: " + guidance.title,
       guidance.body,
+      "Evidence basis: " + formatEvidenceBasis(guidance.evidenceBasis),
       "Evidence assessment: " + (guidance.evidenceLabel ?? "General guidance — not a confirmed diagnosis."),
       "",
       requirementCheck ? "PUBLISHED OS REQUIREMENT CHECK: " + requirementCheck.label + ". " + requirementCheck.detail + " " + requirementCheck.limitation : "",
