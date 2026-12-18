@@ -203,9 +203,9 @@ test("Roblox 267, 524 and 280 branches remain distinct and source-backed", () =>
 
 test("troubleshooter renders the selected follow-up branch rather than only its note", () => {
   assert.match(troubleshooter, /selectedFollowupResult = choice\.result/);
-  assert.match(troubleshooter, /guidance\?\.title/);
-  assert.match(troubleshooter, /guidance\?\.body/);
-  assert.match(troubleshooter, /guidance\?\.sources/);
+  assert.match(troubleshooter, /resultTitle\.textContent = guidance\.title/);
+  assert.match(troubleshooter, /resultBody\.textContent = guidance\.body/);
+  assert.match(troubleshooter, /\.\.\.guidance\.sources/);
   assert.match(troubleshooter, /result-evidence/);
 });
 
