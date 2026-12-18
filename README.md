@@ -29,6 +29,16 @@ LUDIVON must keep separate evidence states:
 - **Pattern-based triage:** a cautious next check selected from the reported symptom pattern, not a confirmed cause.
 - **General guidance:** a safe comparison or troubleshooting step that has not been established as a guaranteed fix.
 
+Every diagnostic recommendation also carries a structured reasoning basis, separate from its cited source:
+
+- `official-guidance`: a next step grounded in an explicit publisher or platform instruction.
+- `technical-reference`: general platform behaviour that may explain a symptom but does not identify its cause on a specific device.
+- `controlled-comparison`: a repeatable comparison that changes one condition at a time.
+- `pattern-based-triage`: a cautious next check selected from the reported symptom pattern, without claiming a confirmed cause.
+- `requirements-comparison`: a deterministic comparison between a user-supplied version and a published minimum requirement.
+
+The AI layer, if added later, must preserve these classifications and their limitations. It may explain or retrieve evidence, but must not upgrade pattern-based triage into official guidance, reproduce results that were never run, or infer a device compatibility verdict from an OS-version check alone.
+
 The current diagnostic catalogue is sourced from official documentation and technical references. It does not yet contain LUDIVON-reproduced benchmark results or a structured player-report dataset. Do not imply otherwise, or promote anecdotal reports into representative statistics.
 
 ## Safety and privacy
