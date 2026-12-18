@@ -38,8 +38,17 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 
       <section id="context-panel" class="context-panel" hidden aria-labelledby="context-heading">
         <h3 id="context-heading">Add details for a support handoff</h3>
-        <p class="context-intro">These details do not change the diagnostic recommendation or verify device compatibility yet. They help you prepare a more useful report if you need to contact the game publisher or device maker. Enter only what you know.</p>
+        <p class="context-intro">For games available on more than one mobile platform, your platform selection can choose a platform-specific supporting reference where one exists. Device model, operating-system version and game version are not yet used to verify compatibility or identify a cause; they are included in your support handoff only. Enter only what you know.</p>
         <div class="context-grid">
+          <div id="platform-field" class="full-field" hidden>
+            <label for="platform-select">Game platform <span>(required for this game)</span></label>
+            <select id="platform-select">
+              <option value="">Choose Android or iOS</option>
+              <option value="Android">Android</option>
+              <option value="iOS">iOS</option>
+            </select>
+            <p id="platform-status" class="context-note" role="status" aria-live="polite"></p>
+          </div>
           <label for="device-model">Device model <span>(optional)</span>
             <input id="device-model" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Samsung Galaxy A15" />
           </label>
@@ -97,7 +106,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   type Game = { id: string; name: string; platform?: string; question: string; options: Option[] };
   type Source = { id: string; title: string; url: string };
   type DiagnosticResult = { title: string; body: string; sources: string[]; evidenceLabel: string };
-  type FollowupChoice = { label: string; note: string; result?: DiagnosticResult };
+  type FollowupChoice = { label: string; note: string; result?: DiagnosticResult; platformResults?: Record<string, DiagnosticResult> };
   type Followup = { question: string; choices: FollowupChoice[] };
   type DiagnosticData = { games: Game[]; sources: Source[] };
   type FollowupData = Record<string, Followup>;
@@ -121,6 +130,9 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   const osVersion = document.querySelector<HTMLInputElement>("#os-version")!;
   const gameVersion = document.querySelector<HTMLInputElement>("#game-version")!;
   const extraContext = document.querySelector<HTMLTextAreaElement>("#extra-context")!;
+  const platformField = document.querySelector<HTMLDivElement>("#platform-field")!;
+  const platformSelect = document.querySelector<HTMLSelectElement>("#platform-select")!;
+  const platformStatus = document.querySelector<HTMLParagraphElement>("#platform-status")!;
   const showResultButton = document.querySelector<HTMLButtonElement>("#show-result")!;
   const result = document.querySelector<HTMLElement>("#result")!;
   const resultTitle = document.querySelector<HTMLHeadingElement>("#result-title")!;
@@ -141,6 +153,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   let selectedFollowupNote = "";
   let selectedFollowupLabel = "";
   let selectedFollowupResult: DiagnosticResult | undefined;
+  let selectedFollowupChoice: FollowupChoice | undefined;
 
   function showContext() {
     followupPanel.hidden = true;
@@ -155,6 +168,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     selectedFollowupNote = "";
     selectedFollowupLabel = "";
     selectedFollowupResult = undefined;
+    selectedFollowupChoice = undefined;
     result.hidden = true;
     activeFollowup = followups[game.id + "|" + option.label];
 
@@ -176,6 +190,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       button.addEventListener("click", () => {
         selectedFollowupLabel = choice.label;
         selectedFollowupNote = choice.note;
+        selectedFollowupChoice = choice;
         selectedFollowupResult = choice.result;
         showContext();
       });
@@ -193,6 +208,10 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     selectedFollowupNote = "";
     selectedFollowupLabel = "";
     selectedFollowupResult = undefined;
+    selectedFollowupChoice = undefined;
+    platformField.hidden = !game.platform?.includes("/");
+    platformSelect.value = "";
+    platformStatus.textContent = "";
     followupPanel.hidden = true;
     contextPanel.hidden = true;
     result.hidden = true;
@@ -223,6 +242,15 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 
   function showResult() {
     if (!selectedOption) return;
+    const game = data.games.find((item) => item.id === select.value);
+    const requiresPlatform = Boolean(game?.platform?.includes("/"));
+    if (requiresPlatform && !platformSelect.value) {
+      platformStatus.textContent = "Select whether you play on Android or iOS so LUDIVON can use the relevant platform reference where available.";
+      platformSelect.focus();
+      return;
+    }
+    const selectedPlatform = requiresPlatform ? platformSelect.value : game?.platform ?? "Not specified";
+    selectedFollowupResult = selectedFollowupChoice?.platformResults?.[selectedPlatform] ?? selectedFollowupChoice?.result;
     handoffOutput.hidden = true;
     handoffSummary.value = "";
     handoffStatus.textContent = "";
@@ -249,6 +277,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     });
 
     const contextEntries = [
+      ["Platform", selectedPlatform],
       ["Device model", deviceModel.value.trim()],
       ["Operating system", osVersion.value.trim()],
       ["Game version", gameVersion.value.trim()],
@@ -271,6 +300,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   function buildSupportSummary() {
     const game = data.games.find((item) => item.id === select.value);
     if (!game || !selectedOption) return "";
+    const selectedPlatform = game.platform?.includes("/") ? platformSelect.value : game.platform ?? "Not specified";
     const guidance = selectedFollowupResult;
     const sourceIds = guidance?.sources ?? selectedOption.sources;
     const sourceLines = sourceIds.map((id) => {
@@ -287,7 +317,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       "LUDIVON — USER-PREPARED SUPPORT SUMMARY",
       "",
       "Game: " + game.name,
-      "Platform listed by LUDIVON: " + (game.platform ?? "Not specified"),
+      "Platform selected: " + selectedPlatform,
       "Reported symptom: " + selectedOption.label,
       activeFollowup ? "Follow-up question: " + activeFollowup.question : "",
       selectedFollowupLabel ? "Selected answer: " + selectedFollowupLabel : "Follow-up: skipped or unavailable",
@@ -330,10 +360,12 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   });
 
   select.addEventListener("change", render);
+  platformSelect.addEventListener("change", () => { platformStatus.textContent = ""; });
   skipFollowup.addEventListener("click", () => {
     selectedFollowupNote = "";
     selectedFollowupLabel = "";
     selectedFollowupResult = undefined;
+    selectedFollowupChoice = undefined;
     showContext();
   });
   backToFollowup.addEventListener("click", () => {
@@ -374,7 +406,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   .context-intro { margin: 0 0 18px; color: var(--color-muted); line-height: 1.6; }
   .context-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .context-grid label { min-width: 0; }
-  .context-grid input, .context-grid textarea { display: block; margin-top: 7px; font-weight: 400; }
+  .context-grid input, .context-grid textarea, .context-grid select { display: block; margin-top: 7px; font-weight: 400; }
   .full-field { grid-column: 1 / -1; }
   .context-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .primary { margin-top: 18px; background: var(--color-ink); color: white; }
