@@ -160,7 +160,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     contextPanel.hidden = false;
     backToFollowup.hidden = !activeFollowup;
     contextPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    deviceModel.focus({ preventScroll: true });
+    (platformField.hidden ? deviceModel : platformSelect).focus({ preventScroll: true });
   }
 
   function beginFollowup(game: Game, option: Option) {
