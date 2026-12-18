@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "asOf": "2026-12-18",
+    "status": "research-preview",
+    "freshnessPolicy": {
+      "releaseReviewIntervalDays": 14,
+      "issueReviewIntervalDays": 7
+    },
+    "scopeNote": "A curated record of verified first-party notices, not a live incident feed or a complete history. Missing records do not prove that no issue or update exists."
+  },
+  "sources": [
+    {
+      "id": "efootball-v621-patch",
+      "title": "KONAMI eFootball: Patch v6.2.1 now available",
+      "url": "https://www.konami.com/efootball/en/topic/news/6246",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "official-notice",
+      "publishedAt": "2026-12-17",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "efootball-card-background-issue",
+      "title": "KONAMI eFootball: Background designs of certain Player Cards",
+      "url": "https://www.konami.com/efootball/en-us/topic/news/6233",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "official-notice",
+      "publishedAt": "2026-12-14",
+      "lastVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "freefire-ob56-patch",
+      "title": "Garena Free Fire: OB56 patch notes",
+      "url": "https://ff.garena.com/en/article/1761",
+      "publisher": "Garena",
+      "authority": "game-publisher",
+      "kind": "official-notice",
+      "publishedAt": "2026-12-16",
+      "lastVerifiedAt": "2026-12-18"
+    }
+  ],
+  "games": [
+    {
+      "gameId": "free-fire",
+      "name": "Free Fire",
+      "coverageNote": "The latest first-party patch-note notice reviewed here is OB56. The notice date does not confirm when the update became available in every regional app store. No active issue notice has been confirmed in this curated snapshot; that is not evidence that no players are affected.",
+      "releases": [
+        {
+          "id": "freefire-ob56",
+          "version": "OB56",
+          "status": "patch-notes-published",
+          "releaseDate": null,
+          "publishedAt": "2026-12-16",
+          "platformScope": "not-stated",
+          "regionScope": "not-stated",
+          "note": "Garena published the OB56 patch notes on this date. The notice does not establish the exact rollout time or completed availability across device platforms, regions or app stores.",
+          "lastVerifiedAt": "2026-12-18",
+          "sourceIds": [
+            "freefire-ob56-patch"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "gameId": "efootball",
+      "name": "eFootball Mobile",
+      "coverageNote": "KONAMI has published recent version and Player Card notices. The two tracked Player Card notices below have been addressed; this small list is not an exhaustive live incident feed.",
+      "releases": [
+        {
+          "id": "efootball-v621",
+          "version": "v6.2.1",
+          "status": "available",
+          "releaseDate": "2026-12-17",
+          "publishedAt": "2026-12-17",
+          "platformScope": "all-devices",
+          "regionScope": "not-stated",
+          "note": "KONAMI states that patch v6.2.1 is now available for all devices. This notice does not independently confirm completion of every mobile app-store rollout.",
+          "lastVerifiedAt": "2026-12-18",
+          "sourceIds": [
+            "efootball-v621-patch"
+          ]
+        }
+      ],
+      "issues": [
+        {
+          "id": "efootball-player-card-animated-background-effects",
+          "title": "Animated backgrounds may not display correctly on some Player Cards",
+          "status": "addressed",
+          "summary": "KONAMI's v6.2.1 patch notice lists a general fix intended to mitigate or eliminate cases where animated background effects on some Player Cards do not display correctly. The notice does not state the originating game version or confirm that every instance is fully resolved.",
+          "platformScope": "all-devices",
+          "regionScope": "not-stated",
+          "firstObservedAt": null,
+          "publishedAt": "2026-12-17",
+          "addressedAt": "2026-12-17",
+          "resolvedAt": null,
+          "affectedVersion": "Not stated by KONAMI",
+          "fixedInVersion": "v6.2.1",
+          "lastVerifiedAt": "2026-12-18",
+          "sourceIds": [
+            "efootball-v621-patch"
+          ]
+        },
+        {
+          "id": "efootball-player-card-background-designs",
+          "title": "Background designs on certain Player Cards were incorrect",
+          "status": "resolved",
+          "summary": "KONAMI says some Player Card background designs were not set as intended from 3 December 2026 and were corrected by a Live Update on 11 December. The notice says the change affects designs only, not player abilities or images.",
+          "platformScope": "all-devices",
+          "regionScope": "not-stated",
+          "firstObservedAt": "2026-12-03",
+          "publishedAt": "2026-12-14",
+          "addressedAt": null,
+          "resolvedAt": "2026-12-11",
+          "affectedVersion": "Not stated by KONAMI",
+          "fixedInVersion": "Live Update (version not stated)",
+          "lastVerifiedAt": "2026-12-18",
+          "sourceIds": [
+            "efootball-card-background-issue"
+          ]
+        }
+      ]
+    },
+    {
+      "gameId": "roblox",
+      "name": "Roblox",
+      "coverageNote": "No dated official mobile release notice was verified for this snapshot. This does not mean Roblox has no recent update or that an installed app is current. No active issue notice has been confirmed in this curated snapshot.",
+      "releases": [],
+      "issues": []
+    }
+  ]
+}

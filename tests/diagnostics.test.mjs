@@ -5,6 +5,7 @@ import { assessOsRequirement } from "../src/lib/os-version.ts";
 
 const data = JSON.parse(await readFile(new URL("../src/data/diagnostics.json", import.meta.url), "utf8"));
 const followups = JSON.parse(await readFile(new URL("../src/data/diagnostic-followups.json", import.meta.url), "utf8"));
+const intelligence = JSON.parse(await readFile(new URL("../src/data/game-intelligence.json", import.meta.url), "utf8"));
 const troubleshooter = await readFile(new URL("../src/pages/troubleshooter/index.astro", import.meta.url), "utf8");
 
 test("diagnostic preview remains explicitly draft", () => {
@@ -413,6 +414,78 @@ test("eFootball guidance protects account data and distinguishes PvP connectivit
   assert.match(match.choices[2].result.body, /Match History/i);
   assert.match(match.choices[2].result.body, /Abrupt match termination/i);
   assert.match(gameText(), /Repeated disconnections may lead to account restrictions/i);
+});
+
+
+test("game intelligence contains dated first-party release notices with explicit scope", () => {
+  assert.equal(intelligence.schemaVersion, 1);
+  assert.equal(intelligence.metadata.status, "research-preview");
+  assert.equal(intelligence.metadata.asOf, "2026-12-18");
+  assert.equal(intelligence.games.length, data.games.length);
+  const freeFire = intelligence.games.find((game) => game.gameId === "free-fire");
+  const efootball = intelligence.games.find((game) => game.gameId === "efootball");
+  const roblox = intelligence.games.find((game) => game.gameId === "roblox");
+  assert.equal(freeFire.releases[0].version, "OB56");
+  assert.equal(freeFire.releases[0].publishedAt, "2026-12-16");
+  assert.equal(freeFire.releases[0].status, "patch-notes-published");
+  assert.equal(freeFire.releases[0].releaseDate, null);
+  assert.equal(freeFire.releases[0].regionScope, "not-stated");
+  assert.equal(efootball.releases[0].version, "v6.2.1");
+  assert.equal(efootball.releases[0].releaseDate, "2026-12-17");
+  assert.equal(efootball.releases[0].platformScope, "all-devices");
+  assert.equal(efootball.releases[0].regionScope, "not-stated");
+  assert.equal(roblox.releases.length, 0);
+  assert.match(roblox.coverageNote, /does not mean Roblox has no recent update/i);
+});
+
+test("known issue records distinguish resolved notices from fixes that may only mitigate", () => {
+  const efootball = intelligence.games.find((game) => game.gameId === "efootball");
+  const resolved = efootball.issues.find((issue) => issue.id === "efootball-player-card-background-designs");
+  const addressed = efootball.issues.find((issue) => issue.id === "efootball-player-card-animated-background-effects");
+  assert.equal(resolved.status, "resolved");
+  assert.equal(resolved.firstObservedAt, "2026-12-03");
+  assert.equal(resolved.resolvedAt, "2026-12-11");
+  assert.equal(resolved.publishedAt, "2026-12-14");
+  assert.equal(resolved.fixedInVersion, "Live Update (version not stated)");
+  assert.equal(addressed.status, "addressed");
+  assert.equal(addressed.firstObservedAt, null);
+  assert.equal(addressed.addressedAt, "2026-12-17");
+  assert.equal(addressed.fixedInVersion, "v6.2.1");
+  assert.match(addressed.summary, /does not state the originating game version/i);
+  assert.ok(efootball.issues.every((issue) => issue.regionScope === "not-stated"));
+});
+
+test("game intelligence source references resolve to dated HTTPS first-party notices", () => {
+  const sourceIds = new Set(intelligence.sources.map((source) => source.id));
+  assert.equal(sourceIds.size, intelligence.sources.length);
+  for (const source of intelligence.sources) {
+    assert.equal(new URL(source.url).protocol, "https:");
+    assert.equal(source.authority, "game-publisher");
+    assert.equal(source.kind, "official-notice");
+    assert.ok(source.publisher);
+    assert.match(source.publishedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
+    assert.match(source.lastVerifiedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
+  }
+  for (const game of intelligence.games) {
+    for (const record of [...game.releases, ...game.issues]) {
+      assert.ok(record.sourceIds.length > 0);
+      for (const sourceId of record.sourceIds) assert.ok(sourceIds.has(sourceId), sourceId);
+      assert.match(record.lastVerifiedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
+    }
+  }
+});
+
+test("troubleshooter renders game intelligence using text nodes and official source links", () => {
+  assert.match(troubleshooter, /id="game-intelligence"/);
+  assert.match(troubleshooter, /id="game-intelligence-data"/);
+  assert.match(troubleshooter, /function renderGameIntelligence\(gameId: string\)/);
+  assert.match(troubleshooter, /renderGameIntelligence\(game\.id\)/);
+  assert.match(troubleshooter, /document\.createElement\("article"\)/);
+  assert.match(troubleshooter, /link\.textContent =/);
+  assert.match(troubleshooter, /link\.rel = "noopener noreferrer"/);
+  assert.match(troubleshooter, /freshnessLabel\(release\.lastVerifiedAt, "release"\)/);
+  assert.match(troubleshooter, /freshnessLabel\(issue\.lastVerifiedAt, "issue"\)/);
+  assert.doesNotMatch(troubleshooter, /innerHTML\s*=/);
 });
 
 function gameText() {

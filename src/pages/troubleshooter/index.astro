@@ -2,9 +2,11 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import diagnosticData from "../../data/diagnostics.json";
 import diagnosticFollowups from "../../data/diagnostic-followups.json";
+import gameIntelligence from "../../data/game-intelligence.json";
 
 const dataJson = JSON.stringify(diagnosticData).replace(/</g, "\\u003c");
 const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c");
+const intelligenceJson = JSON.stringify(gameIntelligence).replace(/</g, "\\u003c");
 ---
 
 <SiteLayout
@@ -26,6 +28,13 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       <select id="game-select">
         {diagnosticData.games.map((game) => <option value={game.id}>{game.name}</option>)}
       </select>
+      <section id="game-intelligence" class="intelligence-panel" aria-labelledby="game-intelligence-heading">
+        <p class="eyebrow">VERSION INTELLIGENCE</p>
+        <h2 id="game-intelligence-heading">Release and issue notices</h2>
+        <p id="game-intelligence-summary" class="intelligence-summary"></p>
+        <div id="game-intelligence-records" class="intelligence-records" aria-live="polite"></div>
+        <p class="intelligence-footnote">Publisher notices are not proof of local rollout, exact device compatibility or a confirmed cause. An empty issue list does not mean a game has no current issues.</p>
+      </section>
       <h2 id="question">What best describes the problem?</h2>
       <div id="choices" class="choices"></div>
 
@@ -108,6 +117,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
 
 <script type="application/json" id="diagnostic-data" set:html={dataJson}></script>
 <script type="application/json" id="diagnostic-followups" set:html={followupsJson}></script>
+<script type="application/json" id="game-intelligence-data" set:html={intelligenceJson}></script>
 <script>
   import { assessOsRequirement } from "../../lib/os-version";
 
@@ -121,16 +131,37 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   type Followup = { question: string; choices: FollowupChoice[] };
   type DiagnosticData = { games: Game[]; sources: Source[] };
   type FollowupData = Record<string, Followup>;
+  type IntelligenceSource = { id: string; title: string; url: string; publisher: string };
+  type ReleaseRecord = {
+    id: string; version: string; status: "available" | "patch-notes-published" | "historical" | "unconfirmed";
+    releaseDate: string | null; publishedAt: string; platformScope: string; regionScope: string;
+    note: string; lastVerifiedAt: string; sourceIds: string[];
+  };
+  type KnownIssue = {
+    id: string; title: string; status: "active" | "addressed" | "resolved" | "historical" | "unconfirmed";
+    summary: string; platformScope: string; regionScope: string; firstObservedAt: string | null;
+    publishedAt: string; addressedAt: string | null; resolvedAt: string | null;
+    affectedVersion: string; fixedInVersion: string | null; lastVerifiedAt: string; sourceIds: string[];
+  };
+  type IntelligenceGame = { gameId: string; name: string; coverageNote: string; releases: ReleaseRecord[]; issues: KnownIssue[] };
+  type IntelligenceData = {
+    metadata: { asOf: string; freshnessPolicy: { releaseReviewIntervalDays: number; issueReviewIntervalDays: number }; scopeNote: string };
+    sources: IntelligenceSource[]; games: IntelligenceGame[];
+  };
 
   const dataElement = document.querySelector<HTMLScriptElement>("#diagnostic-data");
   const followupElement = document.querySelector<HTMLScriptElement>("#diagnostic-followups");
-  if (!dataElement || !followupElement) throw new Error("Diagnostic data is missing.");
+  const intelligenceElement = document.querySelector<HTMLScriptElement>("#game-intelligence-data");
+  if (!dataElement || !followupElement || !intelligenceElement) throw new Error("Diagnostic data is missing.");
   const data = JSON.parse(dataElement.textContent ?? "{}") as DiagnosticData;
   const followups = JSON.parse(followupElement.textContent ?? "{}") as FollowupData;
+  const intelligence = JSON.parse(intelligenceElement.textContent ?? "{}") as IntelligenceData;
 
   const select = document.querySelector<HTMLSelectElement>("#game-select")!;
   const question = document.querySelector<HTMLHeadingElement>("#question")!;
   const choices = document.querySelector<HTMLDivElement>("#choices")!;
+  const intelligenceSummary = document.querySelector<HTMLParagraphElement>("#game-intelligence-summary")!;
+  const intelligenceRecords = document.querySelector<HTMLDivElement>("#game-intelligence-records")!;
   const followupPanel = document.querySelector<HTMLElement>("#followup-panel")!;
   const followupQuestion = document.querySelector<HTMLHeadingElement>("#followup-question")!;
   const followupChoices = document.querySelector<HTMLDivElement>("#followup-choices")!;
@@ -235,6 +266,7 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
     gameVersion.value = "";
     extraContext.value = "";
     question.textContent = game.question;
+    renderGameIntelligence(game.id);
     choices.replaceChildren();
 
     game.options.forEach((option) => {
@@ -245,6 +277,143 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
       button.addEventListener("click", () => beginFollowup(game, option));
       choices.append(button);
     });
+  }
+
+
+  function formatIssueStatus(status: KnownIssue["status"]) {
+    const labels: Record<KnownIssue["status"], string> = {
+      active: "Active official notice",
+      addressed: "Fix or mitigation recorded by publisher",
+      resolved: "Publisher says the issue was corrected",
+      historical: "Historical notice",
+      unconfirmed: "Unconfirmed report"
+    };
+    return labels[status];
+  }
+
+  function formatReleaseStatus(status: ReleaseRecord["status"]) {
+    const labels: Record<ReleaseRecord["status"], string> = {
+      available: "Publisher says update is available",
+      "patch-notes-published": "Official patch notes published",
+      historical: "Historical release notice",
+      unconfirmed: "Unconfirmed release information"
+    };
+    return labels[status];
+  }
+
+  function freshnessLabel(lastVerifiedAt: string, recordType: "release" | "issue") {
+    const interval = recordType === "release"
+      ? intelligence.metadata.freshnessPolicy.releaseReviewIntervalDays
+      : intelligence.metadata.freshnessPolicy.issueReviewIntervalDays;
+    const checkedAt = Date.parse(lastVerifiedAt + "T00:00:00Z");
+    const ageDays = Number.isFinite(checkedAt)
+      ? Math.max(0, Math.floor((Date.now() - checkedAt) / 86400000))
+      : Number.POSITIVE_INFINITY;
+    return ageDays > interval
+      ? `Review due · last checked ${lastVerifiedAt}`
+      : `Last checked ${lastVerifiedAt}`;
+  }
+
+  function appendIntelligenceCard(
+    kind: string,
+    title: string,
+    summary: string,
+    details: string[],
+    sourceIds: string[]
+  ) {
+    const article = document.createElement("article");
+    article.className = "intelligence-card";
+    const kindLabel = document.createElement("p");
+    kindLabel.className = "intelligence-kind";
+    kindLabel.textContent = kind;
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const body = document.createElement("p");
+    body.className = "intelligence-card-summary";
+    body.textContent = summary;
+    const list = document.createElement("ul");
+    list.className = "intelligence-meta";
+    for (const detail of details) {
+      const item = document.createElement("li");
+      item.textContent = detail;
+      list.append(item);
+    }
+    article.append(kindLabel, heading, body, list);
+    const sources = sourceIds
+      .map((id) => intelligence.sources.find((source) => source.id === id))
+      .filter((source): source is IntelligenceSource => Boolean(source));
+    if (sources.length) {
+      const sourceList = document.createElement("ul");
+      sourceList.className = "intelligence-sources";
+      for (const source of sources) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = `${source.publisher} · ${source.title}`;
+        item.append(link);
+        sourceList.append(item);
+      }
+      article.append(sourceList);
+    }
+    intelligenceRecords.append(article);
+  }
+
+  function renderGameIntelligence(gameId: string) {
+    const game = intelligence.games.find((item) => item.gameId === gameId);
+    intelligenceRecords.replaceChildren();
+    if (!game) {
+      intelligenceSummary.textContent = "No version or issue records are available for this game.";
+      return;
+    }
+    intelligenceSummary.textContent = game.coverageNote;
+
+    for (const release of game.releases) {
+      const dateDetails = [
+        release.releaseDate ? `Release date: ${release.releaseDate}` : "Release date: not established by the notice",
+        `Notice published: ${release.publishedAt}`,
+        release.platformScope === "all-devices" ? "Platform scope: all devices (publisher wording)" : "Platform scope: not stated",
+        release.regionScope === "not-stated" ? "Regional scope: not stated" : `Regional scope: ${release.regionScope}`,
+        freshnessLabel(release.lastVerifiedAt, "release")
+      ];
+      appendIntelligenceCard(
+        `Release notice · ${formatReleaseStatus(release.status)}`,
+        release.version,
+        release.note,
+        dateDetails,
+        release.sourceIds
+      );
+    }
+
+    for (const issue of game.issues) {
+      const issueDates = [
+        `Status: ${formatIssueStatus(issue.status)}`,
+        issue.firstObservedAt ? `First observed: ${issue.firstObservedAt}` : "First observed: not stated",
+        `Notice published: ${issue.publishedAt}`,
+        issue.addressedAt ? `Fix or mitigation recorded: ${issue.addressedAt}` : "",
+        issue.resolvedAt ? `Publisher correction date: ${issue.resolvedAt}` : "",
+        `Affected version: ${issue.affectedVersion}`,
+        issue.fixedInVersion ? `Fix version: ${issue.fixedInVersion}` : "Fix version: not stated",
+        issue.platformScope === "all-devices" ? "Platform scope: all devices (publisher wording)" : "Platform scope: not stated",
+        issue.regionScope === "not-stated" ? "Regional scope: not stated" : `Regional scope: ${issue.regionScope}`,
+        freshnessLabel(issue.lastVerifiedAt, "issue")
+      ].filter(Boolean);
+      appendIntelligenceCard(
+        `Known issue · ${formatIssueStatus(issue.status)}`,
+        issue.title,
+        issue.summary,
+        issueDates,
+        issue.sourceIds
+      );
+    }
+
+    if (!game.releases.length && !game.issues.length) {
+      const empty = document.createElement("p");
+      empty.className = "intelligence-empty";
+      empty.textContent = "No dated official release or issue record has been confirmed for this game in this review.";
+      intelligenceRecords.append(empty);
+    }
   }
 
   function formatEvidenceBasis(value: EvidenceBasis) {
@@ -524,6 +693,22 @@ const followupsJson = JSON.stringify(diagnosticFollowups).replace(/</g, "\\u003c
   textarea { min-height: 100px; resize: vertical; }
   .tool-panel h2 { margin: 30px 0 16px; font-size: 1.35rem; letter-spacing: -.025em; }
   .choices { display: grid; gap: 10px; }
+  .intelligence-panel { margin-top: 22px; padding: 18px; border: 1px solid var(--color-border); border-radius: 4px; background: #F8FAFB; }
+  .intelligence-panel > .eyebrow { margin: 0 0 5px; }
+  .intelligence-panel h2 { margin: 0 0 9px; font-size: 1.12rem; letter-spacing: -.02em; }
+  .intelligence-summary, .intelligence-footnote { color: var(--color-muted); line-height: 1.6; }
+  .intelligence-summary { margin: 0 0 14px; }
+  .intelligence-records { display: grid; gap: 12px; }
+  .intelligence-card { min-width: 0; padding: 15px; border: 1px solid var(--color-border); border-radius: 4px; background: white; }
+  .intelligence-kind { margin: 0 0 5px; color: var(--color-muted); font-size: .76rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+  .intelligence-card h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .intelligence-card-summary { margin: 0 0 10px; line-height: 1.6; }
+  .intelligence-meta, .intelligence-sources { margin: 0; padding-left: 18px; color: var(--color-muted); font-size: .84rem; line-height: 1.55; }
+  .intelligence-meta li, .intelligence-sources li { margin: 4px 0; }
+  .intelligence-sources { margin-top: 10px; }
+  .intelligence-sources a { color: var(--color-teal); overflow-wrap: anywhere; }
+  .intelligence-empty { margin: 0; color: var(--color-muted); }
+  .intelligence-footnote { margin: 13px 0 0; font-size: .82rem; }
   .choice, .primary, .secondary { min-height: 48px; padding: 12px 15px; border: 1px solid var(--color-border); border-radius: 4px; background: white; color: var(--color-ink); text-align: left; font: inherit; font-weight: 650; cursor: pointer; }
   .choice:hover, .choice:focus-visible, .primary:hover, .primary:focus-visible { border-color: var(--color-teal); outline-color: var(--color-teal); }
   .followup-panel, .context-panel { margin-top: 24px; padding: 22px; border: 1px solid var(--color-border); border-radius: 4px; background: #F8FAFB; }

@@ -41,6 +41,18 @@ The AI layer, if added later, must preserve these classifications and their limi
 
 The current diagnostic catalogue is sourced from official documentation and technical references. It does not yet contain LUDIVON-reproduced benchmark results or a structured player-report dataset. Do not imply otherwise, or promote anecdotal reports into representative statistics.
 
+## Version and known-issue intelligence
+
+The troubleshooter includes a small, curated first-party notice register for game releases and publisher-acknowledged issues. It keeps the following facts separate:
+
+- **Release/effective date** and **notice publication date** are distinct; a patch-note date is not automatically treated as a confirmed app-store rollout date.
+- Platform and regional applicability are explicit. Unknown scope is recorded as `not-stated`, not silently expanded to global coverage.
+- Issue states distinguish `active`, `addressed`, `resolved`, `historical`, and `unconfirmed`. A publisher-recorded mitigation is not automatically described as a complete resolution.
+- Every record has a last-verification date. The preview flags records for review after 14 days for release notices or 7 days for issue notices.
+- Each record links to a dated first-party source. The register is selective, not a live incident feed; an empty list does not prove that no issue exists.
+
+The current snapshot is dated 18 December 2026. It records KONAMI's eFootball v6.2.1 notice, Garena's Free Fire OB56 patch-note publication, and two distinct eFootball Player Card notices with different resolution states. It does not claim that every regional rollout is complete or that any unlisted game has no current issues.
+
 ## Safety and privacy
 
 - No account or database is required for the preview.
