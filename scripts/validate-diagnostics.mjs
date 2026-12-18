@@ -20,7 +20,7 @@ for (const game of data.games) {
     if (!supportedPlatforms.includes(platform)) {
       throw new Error(`Requirement platform ${platform} is not listed for ${game.id}.`);
     }
-    if (!/^\\d+(?:\\.\\d+){0,2}$/.test(requirement.minimumOs)) {
+    if (!/^\d+(?:\.\d+){0,2}$/.test(requirement.minimumOs)) {
       throw new Error(`Invalid minimum OS version for ${game.id} / ${platform}.`);
     }
     if (!requirement.osLabel || !requirement.limitation || !requirement.additionalRequirements?.length) {
