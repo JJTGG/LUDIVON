@@ -9,6 +9,12 @@
       "type": "official"
     },
     {
+      "id": "apple-thermal-critical",
+      "title": "Apple developer documentation: critical thermal state",
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/critical",
+      "type": "official"
+    },
+    {
       "id": "android-thermal",
       "title": "Android game performance and thermal behaviour",
       "url": "https://developer.android.com/games/optimize/vitals/slow-session",
