@@ -32,10 +32,29 @@ test("all option source references resolve", () => {
   }
 });
 
-test("all sources use unique identifiers and HTTPS URLs", () => {
+test("all sources use unique identifiers, HTTPS URLs and structured classifications", () => {
   const ids = data.sources.map((source) => source.id);
   assert.equal(new Set(ids).size, ids.length);
-  for (const source of data.sources) assert.equal(new URL(source.url).protocol, "https:");
+  const authorities = new Set(["game-publisher", "platform-provider", "platform-operator"]);
+  const kinds = new Set([
+    "technical-reference", "minimum-requirements", "support-portal", "error-reference",
+    "access-guidance", "version-guidance", "service-status", "troubleshooting-guidance",
+    "error-code-reference", "faq", "official-notice", "account-recovery",
+    "official-news-feed", "account-support"
+  ]);
+  for (const source of data.sources) {
+    assert.equal(new URL(source.url).protocol, "https:");
+    assert.ok(source.publisher, source.id);
+    assert.ok(authorities.has(source.authority), source.id);
+    assert.ok(kinds.has(source.kind), source.id);
+  }
+});
+
+test("troubleshooter visibly distinguishes evidence publisher and source kind", () => {
+  assert.match(troubleshooter, /source\.publisher/);
+  assert.match(troubleshooter, /source\.authority/);
+  assert.match(troubleshooter, /source\.kind/);
+  assert.match(troubleshooter, /evidence-source-meta/);
 });
 
 test("Roblox join errors remain distinct", () => {
