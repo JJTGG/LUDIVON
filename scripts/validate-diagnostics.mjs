@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 
 const data = JSON.parse(await readFile(new URL("../src/data/diagnostics.json", import.meta.url), "utf8"));
 const sourceIds = new Set(data.sources.map((source) => source.id));
+const followups = JSON.parse(await readFile(new URL("../src/data/diagnostic-followups.json", import.meta.url), "utf8"));
 if (data.status !== "draft") throw new Error("Diagnostic content must remain draft until editorial approval.");
 if (data.games.length < 3) throw new Error("Expected at least three game flows.");
 for (const source of data.sources) {
@@ -14,4 +15,27 @@ for (const game of data.games) {
     for (const id of option.sources) if (!sourceIds.has(id)) throw new Error(`Unknown source: ${id}`);
   }
 }
-console.log(`Validated ${data.games.length} draft game flows and ${data.sources.length} evidence sources.`);
+for (const [key, followup] of Object.entries(followups)) {
+  if (!followup.question || !Array.isArray(followup.choices) || followup.choices.length < 2) {
+    throw new Error(`Invalid follow-up tree: ${key}`);
+  }
+  for (const choice of followup.choices) {
+    const results = [
+      ...(choice.result ? [choice.result] : []),
+      ...Object.values(choice.platformResults ?? {})
+    ];
+    if (!choice.label || !choice.note || results.length === 0) {
+      throw new Error(`Incomplete follow-up choice: ${key} / ${choice.label}`);
+    }
+    for (const result of results) {
+      if (!result.title || !result.body || !result.evidenceLabel || !result.sources?.length) {
+        throw new Error(`Incomplete follow-up result: ${key} / ${choice.label}`);
+      }
+      for (const id of result.sources) {
+        if (!sourceIds.has(id)) throw new Error(`Unknown follow-up source: ${id}`);
+      }
+    }
+  }
+}
+
+console.log(`Validated ${data.games.length} draft game flows and ${data.sources.length} evidence sources and ${Object.keys(followups).length} follow-up trees.`);
