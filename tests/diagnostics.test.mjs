@@ -169,6 +169,7 @@ test("eFootball performance guidance selects platform-appropriate thermal docume
   assert.ok(branch.result.sources.includes("android-thermal"));
   assert.ok(branch.platformResults?.iOS);
   assert.ok(branch.platformResults.iOS.sources.includes("apple-thermal-state"));
+  assert.ok(branch.platformResults.iOS.sources.includes("apple-thermal-critical"));
   assert.doesNotMatch(branch.platformResults.iOS.body, /Android/);
   assert.match(troubleshooter, /Select whether you play on Android or iOS/);
 });
