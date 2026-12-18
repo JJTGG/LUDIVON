@@ -94,7 +94,7 @@ test("troubleshooter collects device, OS, game-version and symptom context", () 
     assert.match(troubleshooter, new RegExp(`id="${id}"`));
   }
   assert.match(troubleshooter, /Your entries stay in this page and are not submitted to LUDIVON/);
-  assert.match(troubleshooter, /Device-specific compatibility is not currently assessed/);
+  assert.match(troubleshooter, /does not verify your exact device, processor, memory, game build or expected performance/);
   assert.match(troubleshooter, /id="platform-select"/);
   assert.match(troubleshooter, /platformResults\?\.\[selectedPlatform\]/);
 });
