@@ -6,171 +6,255 @@
       "id": "apple-thermal-state",
       "title": "Apple developer documentation: thermal state and device performance",
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/serious",
-      "type": "official"
+      "type": "official",
+      "publisher": "Apple",
+      "authority": "platform-provider",
+      "kind": "technical-reference"
     },
     {
       "id": "apple-thermal-critical",
       "title": "Apple developer documentation: critical thermal state",
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/critical",
-      "type": "official"
+      "type": "official",
+      "publisher": "Apple",
+      "authority": "platform-provider",
+      "kind": "technical-reference"
     },
     {
       "id": "android-thermal",
       "title": "Android game performance and thermal behaviour",
       "url": "https://developer.android.com/games/optimize/vitals/slow-session",
-      "type": "official"
+      "type": "official",
+      "publisher": "Android Developers",
+      "authority": "platform-provider",
+      "kind": "technical-reference"
     },
     {
       "id": "freefire-support",
       "title": "Garena Free Fire Support",
       "url": "https://ffsupport.garena.com/",
-      "type": "official"
+      "type": "official",
+      "publisher": "Garena",
+      "authority": "game-publisher",
+      "kind": "support-portal"
     },
     {
       "id": "efootball-support",
       "title": "Konami eFootball Mobile Support",
       "url": "https://www.konami.com/efootball/mobile_support/en/",
-      "type": "official"
+      "type": "official",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "support-portal"
     },
     {
       "id": "roblox-266",
       "title": "Roblox Error 266: connection timed out",
       "url": "https://en.help.roblox.com/hc/en-us/articles/36791931809812-Error-Code-266-Your-connection-timed-out-Check-your-internet-connection-and-try-again",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "error-reference"
     },
     {
       "id": "roblox-267",
       "title": "Roblox Error 267: banned from an experience",
       "url": "https://en.help.roblox.com/hc/en-us/articles/39673275045140-Error-Code-267-Banned-from-an-Experience",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "access-guidance"
     },
     {
       "id": "roblox-279",
       "title": "Roblox Error 279: failed to connect",
       "url": "https://en.help.roblox.com/hc/en-us/articles/36794291921684-Error-Code-279-ID-17-Failed-to-connect-to-the-Game",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "error-reference"
     },
     {
       "id": "roblox-280",
       "title": "Roblox Error 280: client version",
       "url": "https://en.help.roblox.com/hc/en-us/articles/36792120219284-Error-Code-280-Your-version-of-Roblox-may-be-out-of-date-Please-update-Roblox-and-try-again",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "version-guidance"
     },
     {
       "id": "roblox-524",
       "title": "Roblox Error 524: permission to join",
       "url": "https://en.help.roblox.com/hc/en-us/articles/41933144508180-Error-Code-524-You-do-not-have-permission-to-join-this-game",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "access-guidance"
     },
     {
       "id": "roblox-status",
       "title": "Roblox service status",
       "url": "https://status.roblox.com/",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "service-status"
     },
     {
       "id": "roblox-connection",
       "title": "Roblox General Connection Problems",
       "url": "https://en.help.roblox.com/hc/en-us/articles/203312880-General-Connection-Problems",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "troubleshooting-guidance"
     },
     {
       "id": "roblox-errors",
       "title": "Roblox Error Codes",
       "url": "https://en.help.roblox.com/hc/en-us/articles/36639955031060-Roblox-Error-Codes",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "error-code-reference"
     },
     {
       "id": "roblox-private-servers",
       "title": "Roblox Private / VIP Servers FAQ",
       "url": "https://en.help.roblox.com/hc/en-us/articles/205345050-Private-VIP-Servers-FAQ",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "faq"
     },
     {
       "id": "roblox-268",
       "title": "Roblox Error 268: unexpected client behavior",
       "url": "https://en.help.roblox.com/hc/en-us/articles/36793498799380-Error-Code-268-You-have-been-kicked-due-to-unexpected-client-behavior",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "error-reference"
     },
     {
       "id": "roblox-277",
       "title": "Roblox Error 277: lost connection to the game server",
       "url": "https://en.help.roblox.com/hc/en-us/articles/36795858515860-Error-Code-277-Lost-connection-to-the-game-server-please-reconnect-Please-check-your-internet-connection-and-try-again",
-      "type": "official"
+      "type": "official",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "error-reference"
     },
     {
       "id": "freefire-game-lag",
       "title": "Garena Free Fire: Troubleshooting step — Game Lag",
       "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920970394-Troubleshooting-step-Game-Lag",
-      "type": "official"
+      "type": "official",
+      "publisher": "Garena",
+      "authority": "game-publisher",
+      "kind": "troubleshooting-guidance"
     },
     {
       "id": "freefire-connection",
       "title": "Garena Free Fire: Connection Issues",
       "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920964762-Connection-Issues",
-      "type": "official"
+      "type": "official",
+      "publisher": "Garena",
+      "authority": "game-publisher",
+      "kind": "troubleshooting-guidance"
     },
     {
       "id": "freefire-crashes",
       "title": "Garena Free Fire: Game Crashes",
       "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920968986-Game-Crashes",
-      "type": "official"
+      "type": "official",
+      "publisher": "Garena",
+      "authority": "game-publisher",
+      "kind": "troubleshooting-guidance"
     },
     {
       "id": "freefire-client-crash",
       "title": "Garena Free Fire: Game Client Crash Issue",
       "url": "https://ffsupport.garena.com/hc/en-us/articles/4412920939674-Free-Fire-Game-Client-Crash-Issue",
-      "type": "official"
+      "type": "official",
+      "publisher": "Garena",
+      "authority": "game-publisher",
+      "kind": "official-notice"
     },
     {
       "id": "efootball-faq",
       "title": "Konami eFootball FAQ",
       "url": "https://www.konami.com/efootball/faq/0/en/",
-      "type": "official"
+      "type": "official",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "faq"
     },
     {
       "id": "efootball-mobile-match-issues",
       "title": "Konami eFootball Mobile: Match Related Issues",
       "url": "https://www.konami.com/efootball/en-us/topic/news/6201",
-      "type": "official"
+      "type": "official",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "official-notice"
     },
     {
       "id": "efootball-crash-notice",
       "title": "Konami eFootball: App Crash Issue",
       "url": "https://www.konami.com/efootball/en/topic/news/5097",
-      "type": "official"
+      "type": "official",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "official-notice"
     },
     {
       "id": "efootball-link-data",
       "title": "Konami eFootball Mobile: Using the Link Data Setting",
       "url": "https://www.konami.com/efootball/en-us/topic/news/6202",
-      "type": "official"
+      "type": "official",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "account-recovery"
     },
     {
       "id": "efootball-official-news",
       "title": "Konami eFootball Official News and Notices",
       "url": "https://www.konami.com/efootball/en/",
-      "type": "official"
+      "type": "official",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "official-news-feed"
     },
     {
       "id": "efootball-account-inquiry",
       "title": "Konami eFootball Mobile Account Inquiries",
       "url": "https://www.konami.com/efootball/mobile_support/en/transfer/input",
-      "type": "official"
+      "type": "official",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "account-support"
     },
     {
       "id": "efootball-minimum-requirements",
       "title": "KONAMI eFootball: mobile platform minimum requirements",
       "url": "https://www.konami.com/efootball/en/",
       "type": "official",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "publisher": "KONAMI",
+      "authority": "game-publisher",
+      "kind": "minimum-requirements"
     },
     {
       "id": "roblox-mobile-requirements",
       "title": "Roblox Mobile System Requirements",
       "url": "https://en.help.roblox.com/hc/en-us/articles/203625474-Roblox-Mobile-System-Requirements",
       "type": "official",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "publisher": "Roblox",
+      "authority": "platform-operator",
+      "kind": "minimum-requirements"
     }
   ],
   "games": [
