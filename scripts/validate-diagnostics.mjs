@@ -13,6 +13,14 @@ for (const game of data.games) {
   for (const option of game.options) {
     if (!option.title || !option.body || !option.sources.length) throw new Error("Incomplete diagnostic option.");
     for (const id of option.sources) if (!sourceIds.has(id)) throw new Error(`Unknown source: ${id}`);
+    for (const [platform, result] of Object.entries(option.platformResults ?? {})) {
+      const supportedPlatforms = (game.platform ?? "").split("/").map((value) => value.trim());
+      if (!supportedPlatforms.includes(platform)) throw new Error(`Unsupported option platform: ${game.id} / ${platform}`);
+      if (!result.title || !result.body || !result.evidenceLabel || !result.sources?.length) {
+        throw new Error(`Incomplete platform-specific option: ${game.id} / ${option.label} / ${platform}`);
+      }
+      for (const id of result.sources) if (!sourceIds.has(id)) throw new Error(`Unknown platform-specific source: ${id}`);
+    }
   }
 
   for (const [platform, requirement] of Object.entries(game.platformRequirements ?? {})) {
