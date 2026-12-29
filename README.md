@@ -4,6 +4,32 @@
 
 LUDIVON by TGG HUB helps mobile players understand game performance, diagnose common problems and find evidence-backed next steps.
 
+
+[Live project](https://ludivon.vercel.app) · [Source](https://github.com/JJTGG/LUDIVON)
+
+![LUDIVON public interface](docs/portfolio/ludivon-public-2026-12-29.jpg)
+
+*Actual public deployment, captured 29 December 2026. The screenshot is not a mockup.*
+
+## Platform surfaces
+
+| Surface | Purpose |
+| --- | --- |
+| [Game guides](https://ludivon.vercel.app/game-guides/) | Game-specific support articles |
+| [Android gaming](https://ludivon.vercel.app/android-gaming/) | General performance and device guidance |
+| [Troubleshooter](https://ludivon.vercel.app/troubleshooter/) | Structured diagnostic research preview |
+| [Search](https://ludivon.vercel.app/search/) | Search the editorial library |
+
+```mermaid
+flowchart LR
+ A[Game and symptom] --> B[Focused follow-up]
+ B --> C[Evidence-backed next checks]
+ D[Curated notices and sources] --> C
+ E[Editorial content] --> F[Pagefind search]
+```
+
+**Verification:** [Validation workflow](https://github.com/JJTGG/LUDIVON/actions/runs/50246814860) passed diagnostic tests, evidence validation, Astro checks and the site/search build on the audited main commit. Live homepage loaded; this does not establish device-level diagnostic accuracy.
+
 ## Current product direction
 
 The first product surface is a lightweight, no-account troubleshooter for Android/mobile games. The initial research-preview flows cover Free Fire, eFootball Mobile and Roblox.
